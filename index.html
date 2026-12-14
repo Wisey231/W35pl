@@ -54,7 +54,7 @@ svg{display:block}
 .brandmark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--a)}
 .brandmark .icon{width:20px;height:20px;stroke-width:1.9}
 .navlinks{display:flex;gap:2px;margin:0 auto}
-.navlink{padding:8px 13px;border-radius:999px;font-size:13px;color:var(--label2);font-weight:500;transition:background .3s,color .3s;white-space:nowrap}
+.navlink{padding:8px 11px;border-radius:999px;font-size:13px;color:var(--label2);font-weight:500;transition:background .3s,color .3s;white-space:nowrap}
 .navlink:hover{color:var(--label)}
 .navlink.active{background:var(--fill);color:var(--label)}
 .navactions{display:flex;gap:6px;margin-left:auto}
@@ -273,13 +273,72 @@ html[data-theme=dark] .seg .thumb{background:#636366}
 .source .brandmark{width:28px;height:28px;border-radius:9px}
 .source .brandmark .icon{width:15px;height:15px}
 
+
+/* Research */
+.novel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);overflow:hidden;border-radius:var(--r-xl)}
+.novel-main{padding:36px;display:flex;flex-direction:column;justify-content:center}
+.statement{font-size:clamp(24px,2.7vw,36px);font-weight:700;letter-spacing:-.038em;line-height:1.14}
+.statement em{font-style:normal;color:var(--a)}
+.novel-main .note{font-size:14px;color:var(--label2);margin-top:18px;max-width:520px}
+.firsts{padding:24px 30px;background:var(--fill2);display:grid;align-content:center}
+.first{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--sep)}
+.first:last-child{border:0}
+.first .n{width:30px;height:30px;border-radius:9px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.first strong{display:block;font-size:15px;font-weight:600;letter-spacing:-.015em}
+.first span{font-size:13px;color:var(--label2)}
+.research{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.study{padding:24px;display:flex;flex-direction:column}
+.study .stat{font-size:42px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--a);font-variant-numeric:tabular-nums}
+.study .stat.word{font-size:27px;letter-spacing:-.035em;line-height:1.1}
+.study h3{font-size:16px;font-weight:650;margin:14px 0 6px;letter-spacing:-.02em;line-height:1.32}
+.study .src{font-size:11.5px;color:var(--label3);margin-bottom:18px}
+.study .applied{margin-top:auto;padding-top:14px;border-top:1px solid var(--sep);font-size:13px;color:var(--label2)}
+.study .applied b{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-t);margin-bottom:4px}
+.caveat{font-size:12px;color:var(--label3);margin-top:14px}
+
+/* Prompt architecture */
+.archstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.astat{padding:22px}
+.astat b{display:block;font-size:44px;font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.astat span{font-size:13px;color:var(--label2);display:block;margin-top:10px;line-height:1.4}
+.arch{padding:30px;border-radius:var(--r-xl)}
+.arch-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:8px}
+.layer{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid var(--sep);background:var(--fill2);text-align:left;transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.layer:hover{background:var(--fill)}
+.layer:active{transform:scale(.985)}
+.layer .li{font-size:12px;font-weight:700;color:var(--label3);font-variant-numeric:tabular-nums}
+.layer strong{display:block;font-size:15px;font-weight:600;letter-spacing:-.015em}
+.layer small{font-size:12px;color:var(--label2)}
+.layer .icon{width:18px;height:18px;color:var(--label3)}
+.layer.selected{background:var(--a);border-color:var(--a);color:#fff}
+.layer.selected .li,.layer.selected small,.layer.selected .icon{color:rgba(255,255,255,.82)}
+.stack-foot{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--label2)}
+.stack-foot .icon{width:16px;height:16px}
+.stack-foot .pill{color:var(--label)}
+.adetail .overline{margin-top:4px}
+.adetail h3{font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.04em;line-height:1.06;margin:12px 0 12px}
+.adetail .holds{font-size:16px;color:var(--label2);line-height:1.55}
+.hard{margin:22px 0 0;padding:18px 20px;border-radius:20px;background:var(--fill2)}.hard ul{list-style:none;margin:0;padding:0}
+.hard .overline{display:block;margin-bottom:6px}
+.hard li{display:grid;grid-template-columns:18px 1fr;gap:8px;padding:10px 0;border-top:1px solid var(--sep);font-size:14px;color:var(--label);line-height:1.5}
+.hard li:first-of-type{border-top:0}
+.hard li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--b);margin-top:8px}
+.cross{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.crossc{padding:24px}
+.crossc .badge{margin-bottom:16px}
+.crossc h3{font-size:17px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.crossc p{font-size:13.5px;color:var(--label2)}
+@media(max-width:1060px){.novel,.arch-grid{grid-template-columns:1fr}.research{grid-template-columns:repeat(2,minmax(0,1fr))}.archstats{grid-template-columns:repeat(2,minmax(0,1fr))}.cross{grid-template-columns:1fr}.arch-grid{gap:28px}}
+@media(max-width:640px){.research{grid-template-columns:1fr}.novel-main{padding:22px}.firsts{padding:10px 20px}.arch{padding:18px;border-radius:28px}.astat{padding:16px}.astat b{font-size:34px}.study,.crossc{padding:20px}}
+
 /* Reveal */
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
 
 @media(max-width:1060px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.qgrid{grid-template-columns:1fr}.rounds{grid-template-columns:1fr}.games{min-height:0}.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-grid{grid-template-columns:1fr;gap:30px}.orbit{max-width:520px}}
-@media(max-width:920px){.navlinks{display:none}.menu-btn{display:grid}}
-@media(min-width:921px){.sheet{display:none!important}}
+@media(max-width:1180px){.navlinks{display:none}.menu-btn{display:grid}}
+@media(min-width:1181px){.sheet{display:none!important}}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.art{min-height:0;aspect-ratio:46/36}.hgrid{grid-template-columns:1fr}}
 @media(max-width:640px){
   .wrap{width:calc(100% - 32px)}.hero{padding-top:112px}.brand small{display:none}
@@ -306,11 +365,13 @@ html[data-theme=dark] .seg .thumb{background:#636366}
 <body>
 
 <header class="nav glass" id="top">
-  <a class="brand" href="#overview"><span class="brandmark" data-icon="layers"></span><span>Translation Lab<small>Ignition LatAm</small></span></a>
+  <a class="brand" href="#overview"><span class="brandmark" data-icon="layers"></span><span>Translation Lab<small>LatAm Spanish</small></span></a>
   <nav class="navlinks" aria-label="Sections">
     <a class="navlink active" href="#overview" data-nav="overview">Overview</a>
+    <a class="navlink" href="#research" data-nav="research">Why it’s new</a>
     <a class="navlink" href="#workflow" data-nav="workflow">Workflow</a>
-    <a class="navlink" href="#quality" data-nav="quality">Quality &amp; results</a>
+    <a class="navlink" href="#architecture" data-nav="architecture">Prompt design</a>
+    <a class="navlink" href="#quality" data-nav="quality">Results</a>
     <a class="navlink" href="#history" data-nav="history">Evolution</a>
     <a class="navlink" href="#insights" data-nav="insights">Learnings</a>
     <a class="navlink" href="#roadmap" data-nav="roadmap">Next steps</a>
@@ -322,7 +383,9 @@ html[data-theme=dark] .seg .thumb{background:#636366}
 </header>
 <nav class="sheet glass" id="sheet" hidden aria-label="Sections">
   <a href="#overview" data-nav="overview"><span data-icon="grid"></span>Overview</a>
+  <a href="#research" data-nav="research"><span data-icon="book"></span>Why it’s new</a>
   <a href="#workflow" data-nav="workflow"><span data-icon="flow"></span>Workflow</a>
+  <a href="#architecture" data-nav="architecture"><span data-icon="layers"></span>Prompt design</a>
   <a href="#quality" data-nav="quality"><span data-icon="chart"></span>Quality &amp; results</a>
   <a href="#history" data-nav="history"><span data-icon="clock"></span>Evolution</a>
   <a href="#insights" data-nav="insights"><span data-icon="spark"></span>Learnings</a>
@@ -336,7 +399,7 @@ html[data-theme=dark] .seg .thumb{background:#636366}
       <div class="reveal">
         <div class="eyebrow glass"><span class="livedot"></span>Batch 4 prompts ready · Localization research 2026</div>
         <h1>Better translation.<br><span class="grad">Less manual QA.</span></h1>
-        <p class="lede">How Ignition LatAm is testing Claude and ChatGPT, turning reviewer feedback into written rules, and validating quality before investing in memoQ AI.</p>
+        <p class="lede">How we are testing Claude and ChatGPT for Latin American Spanish, turning reviewer feedback into written rules, and validating quality before investing in memoQ AI.</p>
         <div class="hero-meta">
           <span class="chip"><span data-icon="globe"></span>EN (US) → ES (LatAm)</span>
           <span class="chip"><span data-icon="clock"></span>Internal research snapshot · 14 December 2026</span>
@@ -372,7 +435,7 @@ html[data-theme=dark] .seg .thumb{background:#636366}
         <div class="metric-top">Errors / 1,000 words<span class="badge" style="--c:var(--blue)" data-icon="activity"></span></div>
         <div class="metric-value">~8 <small>vs ~20</small></div>
         <div class="mbars">
-          <div class="mbar">Sample 1<div class="track"><b style="--w:82%;--bar:var(--fill)"></b></div><em>~20</em></div>
+          <div class="mbar">Batch 1<div class="track"><b style="--w:82%;--bar:var(--fill)"></b></div><em>~20</em></div>
           <div class="mbar">Batch 3<div class="track"><b style="--w:32%"></b></div><em>~8</em></div>
         </div>
         <div class="metric-foot">~2.4 excluding two new terminology preferences</div>
@@ -396,10 +459,32 @@ html[data-theme=dark] .seg .thumb{background:#636366}
   </div>
 </section>
 
+<section class="section" id="research">
+  <div class="wrap">
+    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>01</b> Why it’s new</div><h2>Something that hasn’t been done before.</h2><p>We found no published playbook for this exact setup, so we built one on the strongest evidence available.</p></div></div>
+    <div class="card novel reveal">
+      <div class="novel-main">
+        <div class="overline" style="margin-bottom:16px">The first of its kind, to our knowledge</div>
+        <p class="statement">Two frontier AI models, translating <em>inside production memoQ files</em>, scored blind by professional reviewers to a <em>LISA standard</em> for Latin American Spanish.</p>
+        <p class="note">Public research compares models on benchmark sentences. Vendors sell finished tools. Neither shows how a small team can run general-purpose LLMs inside its own translation pipeline and prove the quality before buying anything.</p>
+      </div>
+      <div class="firsts">
+        <div class="first"><span class="n">01</span><div><strong>Same prompt, two models, blind</strong><span>Claude and ChatGPT get identical files and rules; reviewers never know which is which.</span></div></div>
+        <div class="first"><span class="n">02</span><div><strong>Real production files</strong><span>Translated inside memoQ bilingual files and re-imported with zero broken files.</span></div></div>
+        <div class="first"><span class="n">03</span><div><strong>Human scoring, not metrics</strong><span>Professional linguists score every batch on the LISA quality model.</span></div></div>
+        <div class="first"><span class="n">04</span><div><strong>A rulebook that learns</strong><span>Every error is logged against the rule it breaks: eight prompt releases in six weeks.</span></div></div>
+      </div>
+    </div>
+    <div class="shead reveal" style="margin:70px 0 0"><div><h2 style="font-size:clamp(28px,3.4vw,40px)">The research behind it</h2><p>Each design choice traces back to a published finding.</p></div></div>
+    <div class="research" id="studies"></div>
+    <p class="caveat reveal">Figures as reported in the team’s research summary. Vendor-run studies are marked; rankings move with language pair, content type and model version.</p>
+  </div>
+</section>
+
 <section class="section" id="workflow">
   <div class="wrap">
     <div class="shead reveal">
-      <div><div class="kicker" style="color:var(--blue-t)"><b>01</b> System</div><h2>Inside the workflow</h2><p>Select any stage to explore its inputs, controls and outputs.</p></div>
+      <div><div class="kicker" style="color:var(--blue-t)"><b>02</b> System</div><h2>Inside the workflow</h2><p>Select any stage to explore its inputs, controls and outputs.</p></div>
       <span class="pill info">Translation v3.0 · QA v1.3</span>
     </div>
     <div class="card wf reveal">
@@ -434,9 +519,35 @@ html[data-theme=dark] .seg .thumb{background:#636366}
   </div>
 </section>
 
+<section class="section" id="architecture">
+  <div class="wrap">
+    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>03</b> Prompt design</div><h2>The hard part: prompt architecture.</h2><p>A translation prompt here is not one instruction. It is six layers that must agree with each other, with two models and with two human reviewers.</p></div><span class="pill info">v3.0 · six layers</span></div>
+    <div class="archstats">
+      <article class="card astat reveal lift"><b>8</b><span>Prompt releases in six weeks, from v1 to v3.0</span></article>
+      <article class="card astat reveal lift" style="transition-delay:.06s"><b>7</b><span>Conflicting reviewer rulings resolved before v3.0</span></article>
+      <article class="card astat reveal lift" style="transition-delay:.12s"><b>40</b><span>Native writer comments turned into rules</span></article>
+      <article class="card astat reveal lift" style="transition-delay:.18s"><b>~70%</b><span>Of Batch 3 points traced to two unwritten preferences</span></article>
+    </div>
+    <div class="card arch reveal">
+      <div class="arch-grid">
+        <div>
+          <div class="stack" id="stack" role="group" aria-label="Prompt layers"></div>
+          <div class="stack-foot"><span data-icon="import"></span>Sent as one prompt to <span class="pill">Claude</span><span class="pill">ChatGPT</span></div>
+        </div>
+        <div class="adetail" id="adetail" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="cross">
+      <article class="card crossc reveal lift"><span class="badge" style="--c:var(--a)" data-icon="knot"></span><h3>One prompt, two models</h3><p>Claude and ChatGPT must follow identical instructions, so every rule is written to work for both instead of being tuned to one.</p></article>
+      <article class="card crossc reveal lift" style="transition-delay:.06s"><span class="badge" style="--c:var(--b)" data-icon="refresh"></span><h3>Every fix can break something</h3><p>A new rule can fix one error and cause another. Each version is proven on a fresh batch, never only on the text it was written for.</p></article>
+      <article class="card crossc reveal lift" style="transition-delay:.12s"><span class="badge" style="--c:var(--a)" data-icon="file"></span><h3>Context versus noise</h3><p>The research favours whole-document context but only the glossary entries that appear in the text. Too little context loses consistency; too much adds noise.</p></article>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="quality">
   <div class="wrap">
-    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>02</b> Performance</div><h2>Quality, measured.</h2><p>Three rounds reviewed. A more demanding benchmark is now in place.</p></div></div>
+    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>04</b> Performance</div><h2>Quality, measured.</h2><p>Three rounds reviewed. A more demanding benchmark is now in place.</p></div></div>
     <div class="qgrid">
       <article class="card chart-card reveal">
         <div class="ctitle"><h3 id="chart-title">Errors per 1,000 words</h3>
@@ -468,7 +579,7 @@ html[data-theme=dark] .seg .thumb{background:#636366}
 
 <section class="section" id="history">
   <div class="wrap">
-    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>03</b> Evolution</div><h2>From v1 to v3.0</h2><p>Each review becomes an improvement to the system.</p></div></div>
+    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>05</b> Evolution</div><h2>From v1 to v3.0</h2><p>Each review becomes an improvement to the system.</p></div></div>
     <div class="hgrid">
       <article class="card tl-card reveal"><div class="ctitle"><h3>Milestones</h3><span class="tiny">29 Oct – 10 Dec</span></div><div class="timeline" id="timeline"></div></article>
       <article class="card ver reveal" style="transition-delay:.1s">
@@ -483,18 +594,18 @@ html[data-theme=dark] .seg .thumb{background:#636366}
 
 <section class="section" id="insights">
   <div class="wrap">
-    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>04</b> Findings</div><h2>What the test taught us</h2><p>System improvements matter as much as model choice.</p></div></div>
+    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>06</b> Findings</div><h2>What the test taught us</h2><p>System improvements matter as much as model choice.</p></div></div>
     <div class="lessons" id="lessons"></div>
   </div>
 </section>
 
 <section class="section" id="roadmap">
   <div class="wrap">
-    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>05</b> Decision path</div><h2>What happens next</h2><p>Current status and remaining work as of 14 December 2026.</p></div></div>
+    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>07</b> Decision path</div><h2>What happens next</h2><p>Current status and remaining work as of 14 December 2026.</p></div></div>
     <div class="card road reveal" id="tasks"></div>
     <footer class="source">
-      <div class="sig"><span class="brandmark" data-icon="layers"></span>Translation Lab · Ignition LatAm</div>
-      Source: <em>How We Got Here – AI Translation Test (14 Dec 2026)</em>, sections 1–11. This is a static research snapshot, not a live connection to memoQ or the AI providers. The Batch 3 combined score covers Wild Heist Cashout and Year of the Rabbit; Big Bass reports remain incomplete. Chart values marked approximate are reported estimates. Brand names are identifiers, not official branded assets.
+      <div class="sig"><span class="brandmark" data-icon="layers"></span>Translation Lab · LatAm Spanish</div>
+      Source: internal project log and research summary, 14 December 2026. This is a static research snapshot, not a live connection to memoQ or the AI providers. Client, reviewer and content names have been removed. The Batch 3 combined score covers two of its three documents; the third document’s reports remain incomplete. Chart values marked approximate are reported estimates. Published study figures are as reported in the team’s research summary. Model and tool names are identifiers, not official branded assets.
     </footer>
   </div>
 </section>
@@ -513,7 +624,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 (()=>{const w=[['Translation','Traducción'],['Quality','Calidad'],['Review','Revisión'],['Rules','Reglas'],['Style','Estilo'],['Precision','Precisión']];const one=w.map(([e,s])=>`<span>${e}</span><span class="es">${s}</span>`).join('');document.getElementById('ticker').innerHTML=one+one})();
 
 /* Workflow orbit */
-const stages=[['export','Export','memoQ · bilingual file','Prepare the source file','Export the bilingual file from memoQ with the Spanish target cells empty. Both models receive identical source material, rules and prompts.','Input / output','English source → bilingual file, ready for target-cell translation.'],['chat','Translate','New chat · v3.0','Run the two models independently','Claude Opus 5.5 and ChatGPT GPT-6.2 translate in fresh chats with the bilingual file, term base and translation prompt v3.0. Each model runs its own checklist and file checks.','Fair comparison','Sample A = Claude; Sample B = ChatGPT. Model identities are hidden from reviewers.'],['check','Human check','Model report','Review the model’s report','A person checks the model’s report before the next stage. The objective is minimal human intervention, not removing human oversight.','Control','Human verification before proofreading.'],['edit','Proofread','New chat · v1.3','A separate proofreading pass','Run proofreading prompt v1.3 in a fresh chat. Make minimal edits and return a transparent list of changes and queries.','Output','CHANGES and QUERIES lists, plus the proofread bilingual file.'],['code','Validate','Human + script','Independent verification','A human reviews the changes, then the independent script compares the output with the original file.','Control','Confirm file integrity independently of the model’s own checks.'],['import','Re-import','memoQ','Return to memoQ','Import the bilingual file back into memoQ. No files have broken on re-import in the test to date.','Output','Translated content ready for professional linguistic QA.'],['users','Blind LQA','LISA quality model','Independent human scoring','Professional reviewers score translations blind using LISA. From Batch 4, two reviewers assess each document; unresolved conflicts go to Irina.','Quality gate','0.98 original pass mark; proposed target: 1–2 minor errors / 1,000 words and no major or critical errors.'],['refresh','Improve rules','Versioned feedback','Close the learning loop','Log every error against the rule it breaks. Clarify missing rules, resolve conflicts and update the prompt version for the next round.','Output','New written rules, aligned reviewer guidance and an updated prompt.']];
+const stages=[['export','Export','memoQ · bilingual file','Prepare the source file','Export the bilingual file from memoQ with the Spanish target cells empty. Both models receive identical source material, rules and prompts.','Input / output','English source → bilingual file, ready for target-cell translation.'],['chat','Translate','New chat · v3.0','Run the two models independently','Claude Opus 5.5 and ChatGPT GPT-6.2 translate in fresh chats with the bilingual file, term base and translation prompt v3.0. Each model runs its own checklist and file checks.','Fair comparison','Sample A = Claude; Sample B = ChatGPT. Model identities are hidden from reviewers.'],['check','Human check','Model report','Review the model’s report','A person checks the model’s report before the next stage. The objective is minimal human intervention, not removing human oversight.','Control','Human verification before proofreading.'],['edit','Proofread','New chat · v1.3','A separate proofreading pass','Run proofreading prompt v1.3 in a fresh chat. Make minimal edits and return a transparent list of changes and queries.','Output','CHANGES and QUERIES lists, plus the proofread bilingual file.'],['code','Validate','Human + script','Independent verification','A human reviews the changes, then the independent script compares the output with the original file.','Control','Confirm file integrity independently of the model’s own checks.'],['import','Re-import','memoQ','Return to memoQ','Import the bilingual file back into memoQ. No files have broken on re-import in the test to date.','Output','Translated content ready for professional linguistic QA.'],['users','Blind LQA','LISA quality model','Independent human scoring','Professional reviewers score translations blind using LISA. From Batch 4, two reviewers assess each document; unresolved conflicts go to the lead reviewer.','Quality gate','0.98 original pass mark; proposed target: 1–2 minor errors / 1,000 words and no major or critical errors.'],['refresh','Improve rules','Versioned feedback','Close the learning loop','Log every error against the rule it breaks. Clarify missing rules, resolve conflicts and update the prompt version for the next round.','Output','New written rules, aligned reviewer guidance and an updated prompt.']];
 const orbit=document.getElementById('orbit'),nodes=[];
 stages.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/4,b=document.createElement('button');b.className='node';b.style.left=(50+38*Math.cos(a)).toFixed(2)+'%';b.style.top=(50+38*Math.sin(a)).toFixed(2)+'%';b.setAttribute('aria-label',`Stage ${i+1}: ${s[1]}`);b.innerHTML=`<span class="bubble">${ico(s[0])}</span><span class="lbl"><small>0${i+1}</small>${s[1]}</span>`;b.onclick=()=>selectStep(i);b.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();const j=(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:7))%8;selectStep(j);nodes[j].focus()}});orbit.append(b);nodes.push(b)});
 let selected=0;
@@ -528,8 +639,30 @@ document.getElementById('next').onclick=()=>selectStep((selected+1)%8);
 selectStep(1);
 if(reduce)document.getElementById('comet').remove();
 
+
+/* Research studies */
+const studies=[['~54%','',`Fewer weighted errors when a model translates, finds specific errors, then repairs them, compared with one-step translation.`,'Intento, State of Translation Automation 2026 · vendor benchmark','A separate proofreading pass returns named CHANGES and QUERIES instead of a vague “make it better”.'],
+['Brief beats wording','word',`LLM translations guided by a clear brief beat companies’ official human translations of investor-relations material.`,'2025 study, as reported in the research summary','Prompt v3.0 is built on a written brief and house-style rules, not clever phrasing.'],
+['Second opinion','word',`Multi-agent review, where separate agents check the work, outperformed a model correcting itself.`,'MAATS multi-agent translation with MQM evaluation (arXiv)','The translator never grades itself: proofreading runs in a fresh chat with its own prompt.'],
+['No single winner','word',`Claude 3.5 Sonnet led most language pairs in WMT24 human evaluation, but rankings shift by pair, content type and year.`,'WMT24 and WMT25 General MT findings','Both models are tested blind on our own content instead of trusting a leaderboard.'],
+['Major > minor','word',`LLM error-spotting finds major errors better than minor ones, varies by language and often over-reports problems.`,'GEMBA-MQM (WMT 2023, 2025) and related studies','Blind human LQA stays the quality gate; AI checks feed it, never replace it.'],
+['Support, not verdict','word',`Back-translation works better as a supporting signal than as a stand-alone quality score, and can hide errors.`,'Quality Estimation via Backtranslation (WMT 2022)','Quality is scored by professional reviewers; mechanical checks run by an independent script.']];
+document.getElementById('studies').innerHTML=studies.map((s,i)=>`<article class="card study reveal lift" style="transition-delay:${(i%3)*.08}s"><div class="stat ${s[1]}">${s[0]}</div><h3>${s[2]}</h3><div class="src">${s[3]}</div><div class="applied"><b>How we applied it</b>${s[4]}</div></article>`).join('');
+
+/* Prompt layers */
+const layers=[['flag','Locale brief','Market, audience, tone','Fixes the target market, audience, tone, formality and number and date formats before a single word is translated.',['Latin American Spanish is not Spain Spanish: locale, formality and conventions must be fixed up front and never drift.','At the start most of the house style lived in reviewers’ heads, not on paper.','The brief has to be strict enough for consistency yet loose enough to read naturally.']],
+['edit','Shared language rules','Punctuation, capitals, grammar','One block of punctuation, capitalization, grammar and spacing rules, used by both the translation and the proofreading prompt.',['At this quality level, capitalization and punctuation drive the score.','Two copies of the same rule drift apart, so in v2.4 they were rebuilt into one shared block.','Each rule needs when it applies, why, a wrong example and a right example.']],
+['book','Term base','Approved and forbidden terms','Approved translations, terms that stay in English and forbidden variants, matched to the content being translated.',['About 40% of repeated Batch 2 errors came from the reference materials themselves, not the models.','Two unwritten terminology preferences caused about 26 of 37 Batch 3 points.','Core terms stay provisional until a dedicated terminology round in January.']],
+['users','Reviewer decisions','House-style rulings','Answers from the lead reviewer and the native writer, turned into explicit rules with examples.',['Seven reviewer rulings contradicted each other and had to be resolved before v3.0.','All 40 writer comments were applied in the v3.0 draft.','A choice one reviewer prefers can be scored as an error by another, so both reviewers now share one standard.']],
+['code','File contract','memoQ bilingual format','How to read and write the memoQ bilingual file: empty target cells, tags, placeholders and structure.',['The model translates inside a production file and must not break it on re-import.','Model self-checks are not trusted alone; an independent script compares output with the original.','So far, zero files have broken on re-import.']],
+['check','Output contract','Checklists, changes, queries','What each step must return: a self-check report for the human check, then CHANGES and QUERIES lists from proofreading.',['Without a fixed output format, models drop conditions or add helpful facts nobody wrote.','Repeated “make it more natural” passes drift meaning, so proofreading makes minimal, logged edits.','Open questions go back to humans as QUERIES instead of being guessed.']]];
+const stack=document.getElementById('stack'),lbtns=[];let lsel=0;
+layers.forEach((l,i)=>{const b=document.createElement('button');b.className='layer';b.innerHTML=`<span class="li">0${i+1}</span><span><strong>${l[1]}</strong><small>${l[2]}</small></span>${ico(l[0])}`;b.onclick=()=>selectLayer(i);b.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const j=(i+(e.key==='ArrowDown'?1:5))%6;selectLayer(j);lbtns[j].focus()}});stack.append(b);lbtns.push(b)});
+function selectLayer(i){lsel=i;lbtns.forEach((b,j)=>{b.classList.toggle('selected',i===j);b.setAttribute('aria-pressed',i===j)});const l=layers[i],d=document.getElementById('adetail');d.classList.remove('swap');void d.offsetWidth;d.classList.add('swap');d.innerHTML=`<div class="overline">Layer 0${i+1} / 06</div><h3>${l[1]}</h3><p class="holds">${l[3]}</p><div class="hard"><span class="overline">Why it’s hard</span><ul>${l[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
+selectLayer(0);
+
 /* Rounds */
-const rounds=[['Sample 1','Wild Heart','0.9799 / 0.9790','~20–21','Fail','Claude / GPT-6 · ~1,100–1,200 words per sample. 25 minor issues, no meaning or terminology errors. Capitalization, italics and percentage spacing became explicit rules.'],['Batch 2','Wild Ape · Songkran Splash · Journey to the Wealth','0.9941 / 0.9938','~6','Pass','Claude / GPT-6 · ~3,559 words per sample. About 40% of repeated errors arose from the reference materials. Adjusted scores after duplicate and empty entries are set aside: ~0.9952 / ~0.9946.'],['Batch 3','Big Bass Mission Fishin’ · Wild Heist Cashout · Year of the Rabbit','0.9919','~8','Pass','Combined report for Wild Heist Cashout and Year of the Rabbit only. Per-model estimates after row 23 removal: Claude ~0.991; GPT-6.2 ~0.993. Big Bass Sample A has comments only; Sample B review remains outstanding. ~2.4 errors per 1,000 excluding new terminology preferences.']];
+const rounds=[['Batch 1','Pilot · 1 document','0.9799 / 0.9790','~20–21','Fail','Claude / GPT-6 · ~1,100–1,200 words per sample. 25 minor issues, no meaning or terminology errors. Capitalization, italics and percentage spacing became explicit rules.'],['Batch 2','3 documents','0.9941 / 0.9938','~6','Pass','Claude / GPT-6 · ~3,559 words per sample. About 40% of repeated errors arose from the reference materials. Adjusted scores after duplicate and empty entries are set aside: ~0.9952 / ~0.9946.'],['Batch 3','3 documents · full pipeline','0.9919','~8','Pass','Combined report for two of the three documents only. Per-model estimates after row 23 removal: Claude ~0.991; GPT-6.2 ~0.993. For the third document, Sample A has comments only and the Sample B review remains outstanding. ~2.4 errors per 1,000 excluding new terminology preferences.']];
 document.getElementById('rounds').innerHTML=rounds.map((r,i)=>`<article class="card round reveal lift" style="transition-delay:${i*.08}s"><div class="rowtop"><h3>${r[0]}</h3><span class="pill ${i?'good':'warn'}">${r[4]} · 0.98 gate</span></div><p class="games">${r[1]}</p><div class="rscore">${r[2]}</div><div class="rsub">${r[3]} errors / 1,000 words${i===2?' · combined score':''}</div><button class="disc" aria-expanded="false" aria-controls="extra${i}"><span class="dl">View round details</span>${ico('chev')}</button><div class="extra" id="extra${i}" hidden>${r[5]}</div></article>`).join('');
 document.querySelectorAll('.disc').forEach(b=>b.onclick=()=>{const e=document.getElementById(b.getAttribute('aria-controls'));e.hidden=!e.hidden;b.setAttribute('aria-expanded',!e.hidden);b.querySelector('.dl').textContent=e.hidden?'View round details':'Hide round details'});
 
@@ -537,23 +670,23 @@ document.querySelectorAll('.disc').forEach(b=>b.onclick=()=>{const e=document.ge
 document.getElementById('dots').innerHTML=Array.from({length:37},(_,i)=>`<i class="dot${i<26?' t':''}" style="--d:${(i*.025).toFixed(3)}s"></i>`).join('');
 
 /* Timeline */
-const events=[['29–30 Oct','First test','Sample 1 translated with v1; clean re-imports.'],['3–4 Nov','House style becomes explicit','First review: 0.9799. Prompt v2.2 and term base updated.'],['18 Nov','Both models pass','Batch 2: 0.9941 / 0.9938.'],['19–24 Nov','Pipeline redesigned','Rules rebuilt; independent proofreading added.'],['24–25 Nov','Full pipeline tested','Six files pass automated checks; sent for blind review.'],['26 Nov','Higher quality bar','1–2 minor errors per 1,000 words.'],['2 Dec','Spanish writer feedback','40 comments applied to v3.0 draft.'],['8–10 Dec','Reviewer alignment','Seven conflicts resolved; v3.0 and v1.3 finalized.']];
+const events=[['29–30 Oct','First test','Batch 1 translated with v1; clean re-imports.'],['3–4 Nov','House style becomes explicit','First review: 0.9799. Prompt v2.2 and term base updated.'],['18 Nov','Both models pass','Batch 2: 0.9941 / 0.9938.'],['19–24 Nov','Pipeline redesigned','Rules rebuilt; independent proofreading added.'],['24–25 Nov','Full pipeline tested','Six files pass automated checks; sent for blind review.'],['26 Nov','Higher quality bar','1–2 minor errors per 1,000 words.'],['2 Dec','Spanish writer feedback','40 comments applied to v3.0 draft.'],['8–10 Dec','Reviewer alignment','Seven conflicts resolved; v3.0 and v1.3 finalized.']];
 const tc=['var(--a)','var(--a)','var(--a)','var(--a)','var(--b)','var(--b)','var(--b)','var(--b)'];
 document.getElementById('timeline').innerHTML=events.map((e,i)=>`<div class="event" style="--c:${tc[i]};--c2:${tc[Math.min(i+1,7)]}"><div class="edate">${e[0]}</div><div class="enode"></div><div><strong>${e[1]}</strong><p>${e[2]}</p></div></div>`).join('');
 
 /* Versions */
-const versions=[['1','29 October','First prompt','File rules, terminology, number formats and self-checks.','Give both AI models the same rules.'],['2 / 2.1','3 November','House-style update','Capitalization, style sections, italics and % spacing; Sample 2 terms.','Sample 1 reviewer feedback.'],['2.2','4 November','Confirmed decisions','Updated term base and confirmed localization decisions. Used for Batch 2.','Localization team answers.'],['2.3','19 November','Open questions','Incorporated Batch 2 feedback and flagged unresolved questions.','Batch 2 review.'],['2.4','24 November','Shared rules','Rebuilt punctuation and grammar into one shared block; introduced proofreading v1.0.','Research into rule writing and evaluation.'],['2.5','24 November','Full pipeline','Irina’s answers incorporated; proofreading v1.1. Used for Batch 3.','Confirmed house-style decisions.'],['3.0 draft','2 December','Writer review','All 40 comments applied, three new rules and proofreading v1.2.','Spanish writer’s feedback.'],['3.0','10 December','Ready for Batch 4','Reviewer conflicts resolved, Batch 3 lessons added and proofreading v1.3 finalized. Terminology preferences are provisional until January.','Batch 3 review and reviewer alignment.']];
+const versions=[['1','29 October','First prompt','File rules, terminology, number formats and self-checks.','Give both AI models the same rules.'],['2 / 2.1','3 November','House-style update','Capitalization, style sections, italics and % spacing; terms for the next batch.','Batch 1 reviewer feedback.'],['2.2','4 November','Confirmed decisions','Updated term base and confirmed localization decisions. Used for Batch 2.','Localization team answers.'],['2.3','19 November','Open questions','Incorporated Batch 2 feedback and flagged unresolved questions.','Batch 2 review.'],['2.4','24 November','Shared rules','Rebuilt punctuation and grammar into one shared block; introduced proofreading v1.0.','Research into rule writing and evaluation.'],['2.5','24 November','Full pipeline','Lead reviewer’s answers incorporated; proofreading v1.1. Used for Batch 3.','Confirmed house-style decisions.'],['3.0 draft','2 December','Writer review','All 40 comments applied, three new rules and proofreading v1.2.','Spanish writer’s feedback.'],['3.0','10 December','Ready for Batch 4','Reviewer conflicts resolved, Batch 3 lessons added and proofreading v1.3 finalized. Terminology preferences are provisional until January.','Batch 3 review and reviewer alignment.']];
 const vt=document.getElementById('version-tabs');
 versions.forEach((v,i)=>{const b=document.createElement('button');b.textContent='v'+v[0];b.onclick=()=>{version(i);vt.scrollTo({left:b.offsetLeft-vt.clientWidth/2+b.offsetWidth/2,behavior:reduce?'auto':'smooth'})};vt.append(b)});
 function version(i){[...vt.children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});const v=versions[i],el=document.getElementById('version-view');el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');el.innerHTML=`<div class="vbig" aria-hidden="true">v${v[0].replace(' draft','')}</div><div class="overline">${v[1]} 2026</div><h3>v${v[0]} · ${v[2]}</h3><p>${v[3]}</p><div class="why"><b>Why it changed</b>${v[4]}</div>`}
 version(7);requestAnimationFrame(()=>vt.scrollLeft=vt.scrollWidth);
 
 /* Lessons */
-const lessons=[['book','Write the rules down','The test found that many recurring errors arose from missing or contradictory guidance, not the models alone.','var(--a)','var(--b)'],['edit','Make each rule actionable','Define when it applies, why, a wrong and a right example, and mark house-style preferences.','var(--a)','var(--b)'],['target','Small details matter','Capitalization and punctuation drive scores at this level. Generic automatic quality scores cannot replace LQA.','var(--a)','var(--b)'],['refresh','One focused proofreading pass','Minimal edits in a separate chat help; more passes add little according to the test findings.','var(--a)','var(--b)'],['users','Align human reviewers','Seven conflicting points exposed the need for one shared standard and escalation to Irina.','var(--a)','var(--b)'],['shield','Validate the files independently','All files have re-imported into memoQ without breaking. Independent script checks support the workaround.','var(--a)','var(--b)']];
+const lessons=[['book','Write the rules down','The test found that many recurring errors arose from missing or contradictory guidance, not the models alone.','var(--a)','var(--b)'],['edit','Make each rule actionable','Define when it applies, why, a wrong and a right example, and mark house-style preferences.','var(--a)','var(--b)'],['target','Small details matter','Capitalization and punctuation drive scores at this level. Generic automatic quality scores cannot replace LQA.','var(--a)','var(--b)'],['refresh','One focused proofreading pass','Minimal edits in a separate chat help; more passes add little according to the test findings.','var(--a)','var(--b)'],['users','Align human reviewers','Seven conflicting points exposed the need for one shared standard and a single escalation point.','var(--a)','var(--b)'],['shield','Validate the files independently','All files have re-imported into memoQ without breaking. Independent script checks support the workaround.','var(--a)','var(--b)']];
 document.getElementById('lessons').innerHTML=lessons.map((l,i)=>`<article class="card lesson reveal lift" style="transition-delay:${(i%3)*.08}s"><div class="squircle" style="--sa:${l[3]};--sb:${l[4]}">${ico(l[0])}</div><h3>${l[1]}</h3><p>${l[2]}</p></article>`).join('');
 
 /* Tasks */
-const tasks=[['Complete outstanding Batch 3 reports','Big Bass Sample A scored Excel report pending; Sample B review outstanding.','Open',''],['Run Batch 4','Translation v3.0 and proofreading v1.3 ready; awaiting documents. Two reviewers per document.','Ready / waiting','info'],['Send reviewer style sheet','Draft from Irina’s decisions and align both reviewers.','To do',''],['Request translation memory export','Add approved memoQ TM examples to the prompt.','To do',''],['Confirm terminology','January: win, prize, payout, Jackpot. Run a dedicated terminology round.','January','violet'],['Resolve remaining reference checks','Review animated = divertido; add five- and six-of-a-kind entries; Peter’s English multiplier check is open.','Open',''],['Test longer content','Validate the workflow on a longer piece in a later round.','Later',''],['Decide on the memoQ AI module','Only once results consistently meet the stricter quality target.','Decision gate','warn']];
+const tasks=[['Complete outstanding Batch 3 reports','Third document: Sample A scored report pending; Sample B review outstanding.','Open',''],['Run Batch 4','Translation v3.0 and proofreading v1.3 ready; awaiting documents. Two reviewers per document.','Ready / waiting','info'],['Send reviewer style sheet','Draft from the lead reviewer’s decisions and align both reviewers.','To do',''],['Request translation memory export','Add approved memoQ TM examples to the prompt.','To do',''],['Confirm terminology','January: confirm four core domain terms, then run a dedicated terminology round.','January','violet'],['Resolve remaining reference checks','Review one disputed term-base entry, add two missing entries and close an open English source check.','Open',''],['Test longer content','Validate the workflow on a longer piece in a later round.','Later',''],['Decide on the memoQ AI module','Only once results consistently meet the stricter quality target.','Decision gate','warn']];
 document.getElementById('tasks').innerHTML=tasks.map((t,i)=>`<div class="task${i===7?' final':''}"><div class="tidx">${String(i+1).padStart(2,'0')}</div><div><strong>${t[0]}</strong><p>${t[1]}</p></div><span class="pill ${t[3]}">${t[2]}</span></div>`).join('');
 
 /* Chart */
@@ -563,22 +696,22 @@ document.getElementById('errors').onclick=()=>setMode('errors');document.getElem
 function renderChart(){tooltip.hidden=true;const err=mode==='errors',min=err?0:.975,max=err?25:1,vals=err?[0,5,10,15,20,25]:[.975,.98,.985,.99,.995,1],x=[112,286,460],y=v=>222-(v-min)/(max-min)*188;
   let t='';
   t+=vals.map(v=>`<line class="gridline" x1="54" y1="${y(v)}" x2="536" y2="${y(v)}"/><text x="45" y="${y(v)+4}" text-anchor="end">${err?v:v.toFixed(3)}</text>`).join('');
-  ['Sample 1','Batch 2','Batch 3'].forEach((l,i)=>t+=`<text x="${x[i]}" y="252" text-anchor="middle" style="font-weight:600">${l}</text>`);
+  ['Batch 1','Batch 2','Batch 3'].forEach((l,i)=>t+=`<text x="${x[i]}" y="252" text-anchor="middle" style="font-weight:600">${l}</text>`);
   const point=(px,py,c,label,display,dy=-14)=>`<g class="point" tabindex="0" role="img" aria-label="${label}" data-tip="${label}"><circle cx="${px}" cy="${py}" r="16" fill="transparent"/><circle class="pt" cx="${px}" cy="${py}" r="6" style="fill:var(--solid);stroke:${c};stroke-width:3"/><text x="${px}" y="${py+dy}" text-anchor="middle" style="fill:${c};font-weight:700;font-size:12.5px">${display}</text></g>`;
   if(err){const a=[20.5,6,adjust.checked?2.4:8];
     t+=`<rect x="54" y="${y(2)}" width="482" height="${222-y(2)}" rx="3" style="fill:var(--s);opacity:.12"/><line x1="54" x2="536" y1="${y(2)}" y2="${y(2)}" style="stroke:var(--s)" stroke-dasharray="4 4"/><text x="532" y="${y(2)-6}" text-anchor="end" style="fill:var(--s);font-size:10.5px;font-weight:600">Target ≤ 2</text>`;
     t+=`<path class="area" d="M${x[0]} ${y(a[0])} L${x[1]} ${y(a[1])} L${x[2]} ${y(a[2])} L${x[2]} 222 L${x[0]} 222 Z" style="fill:var(--a);opacity:.12"/><path class="path" d="M${x[0]} ${y(a[0])} L${x[1]} ${y(a[1])} L${x[2]} ${y(a[2])}" fill="none" style="stroke:var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-    a.forEach((v,i)=>t+=point(x[i],y(v),'var(--blue)',`${['Sample 1','Batch 2','Batch 3'][i]}: ${i===0?'about 20–21':`about ${v}`} errors per 1,000 words${i===2&&adjust.checked?' excluding two new terminology rules':''}`,i===0?'~20–21':`~${v}`));
+    a.forEach((v,i)=>t+=point(x[i],y(v),'var(--blue)',`${['Batch 1','Batch 2','Batch 3'][i]}: ${i===0?'about 20–21':`about ${v}`} errors per 1,000 words${i===2&&adjust.checked?' excluding two new terminology rules':''}`,i===0?'~20–21':`~${v}`));
     document.getElementById('chart-title').textContent='Errors per 1,000 words';
     document.getElementById('legend').innerHTML=`<span><i style="background:var(--blue)"></i>Reported error rate</span><span><i style="background:var(--s)"></i>Proposed quality target</span>`;
     document.getElementById('chart-note').textContent=adjust.checked?'Adjusted scenario only: excluding two new terminology rules, Batch 3 is approximately 2.4. This is not the original measured result.':'Batch 3 increased to approximately 8, primarily due to two new terminology preferences. The original LISA pass threshold is less strict than the proposed error target.'}
   else{t+=`<line x1="54" x2="536" y1="${y(.98)}" y2="${y(.98)}" style="stroke:var(--s)" stroke-dasharray="4 4"/><text x="530" y="${y(.98)-7}" text-anchor="end" style="fill:var(--s);font-size:10.5px;font-weight:600">LISA pass 0.98</text>`;
     const series=[[.9799,.9941,'var(--purple)','Claude',-13],[.9790,.9938,'var(--blue)','ChatGPT',22]];
-    series.forEach((s,j)=>{const o=j?5:-5;t+=`<path class="path" d="M${x[0]+o} ${y(s[0])} L${x[1]+o} ${y(s[1])}" fill="none" style="stroke:${s[2]}" stroke-width="2.6" stroke-linecap="round"/>`;[0,1].forEach(i=>t+=point(x[i]+o,y(s[i]),s[2],`${s[3]} · ${i?'Batch 2':'Sample 1'}: ${s[i].toFixed(4)}`,s[i].toFixed(4),s[4]))});
-    t+=point(x[2],y(.9919),'var(--label)','Batch 3: 0.9919 combined report for two games','0.9919');
+    series.forEach((s,j)=>{const o=j?5:-5;t+=`<path class="path" d="M${x[0]+o} ${y(s[0])} L${x[1]+o} ${y(s[1])}" fill="none" style="stroke:${s[2]}" stroke-width="2.6" stroke-linecap="round"/>`;[0,1].forEach(i=>t+=point(x[i]+o,y(s[i]),s[2],`${s[3]} · ${i?'Batch 2':'Batch 1'}: ${s[i].toFixed(4)}`,s[i].toFixed(4),s[4]))});
+    t+=point(x[2],y(.9919),'var(--label)','Batch 3: 0.9919 combined report for two documents','0.9919');
     document.getElementById('chart-title').textContent='LISA quality scores';
     document.getElementById('legend').innerHTML=`<span><i style="background:var(--purple)"></i>Claude</span><span><i style="background:var(--blue)"></i>ChatGPT</span><span><i style="background:var(--label)"></i>Batch 3 combined</span>`;
-    document.getElementById('chart-note').textContent='Batch 3 is plotted separately because the 0.9919 report combines both models for two games; per-model scores are estimates and Big Bass review is incomplete.'}
+    document.getElementById('chart-note').textContent='Batch 3 is plotted separately because the 0.9919 report combines both models for two documents; per-model scores are estimates and the third document’s review is incomplete.'}
   plot.innerHTML=t;
   plot.querySelectorAll('.point').forEach(g=>{const show=()=>{const r=g.querySelector('circle').getBoundingClientRect(),c=chart.getBoundingClientRect();tooltip.textContent=g.dataset.tip;tooltip.hidden=false;tooltip.style.left=Math.max(100,Math.min(c.width-100,r.left-c.left+r.width/2))+'px';tooltip.style.top=Math.max(50,r.top-c.top+6)+'px'};g.onmouseenter=show;g.onmouseleave=()=>tooltip.hidden=true;g.onfocus=show;g.onblur=()=>tooltip.hidden=true})}
 setMode('errors');
@@ -590,7 +723,7 @@ const closeSheet=()=>{sheet.hidden=true;menu.setAttribute('aria-expanded','false
 menu.onclick=()=>{sheet.hidden=!sheet.hidden;menu.setAttribute('aria-expanded',String(!sheet.hidden))};
 sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeSheet));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-const navs=[...document.querySelectorAll('[data-nav]')],ids=['overview','workflow','quality','history','insights','roadmap'];let ticking=false;
+const navs=[...document.querySelectorAll('[data-nav]')],ids=['overview','research','workflow','architecture','quality','history','insights','roadmap'];let ticking=false;
 function updateNav(){let active='overview';for(const id of ids){if(document.getElementById(id).getBoundingClientRect().top<160)active=id}if(innerHeight+scrollY>=document.documentElement.scrollHeight-5)active='roadmap';navs.forEach(a=>a.classList.toggle('active',a.dataset.nav===active));ticking=false}
 addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateNav);ticking=true}},{passive:true});updateNav();
 
