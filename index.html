@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Translation Lab — AI Translation Test</title>
+<script>document.documentElement.dataset.theme='dark';document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bg:#f5f5f7;--solid:#fff;--fill:rgba(120,120,128,.14);--fill2:rgba(120,120,128,.08);
+  --label:#1d1d1f;--label2:#6e6e73;--label3:#86868b;--sep:rgba(60,60,67,.13);--sep2:rgba(0,0,0,.16);--cardline:rgba(0,0,0,.04);
+  --blue:#007aff;--indigo:#5856d6;--purple:#af52de;--pink:#ff2d55;--orange:#ff9500;--green:#34c759;--teal:#30b0c7;--mint:#00c7be;
+  --blue-t:#0066cc;--green-t:#248a3d;--orange-t:#c93400;--purple-t:#8944ab;
+  --glass:rgba(255,255,255,.6);--glass-b:rgba(255,255,255,.7);--glass-hi:rgba(255,255,255,.95);
+  --corehi:rgba(0,122,255,.09);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 18px 50px -20px rgba(30,30,70,.18);
+  --r-xl:34px;--r-l:26px;
+  --ease:cubic-bezier(.32,.72,0,1);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Inter",Arial,sans-serif;
+}
+html[data-theme=dark]{
+  --bg:#000;--solid:#141416;--fill:rgba(120,120,128,.26);--fill2:rgba(120,120,128,.15);
+  --label:#f5f5f7;--label2:#a1a1a6;--label3:#7c7c82;--sep:rgba(84,84,88,.48);--sep2:rgba(255,255,255,.2);--cardline:rgba(255,255,255,.07);
+  --a:#0a84ff;--b:#bf5af2;--s:#ffb340;
+  --blue:var(--a);--indigo:var(--a);--teal:var(--a);--mint:var(--a);--green:var(--a);
+  --purple:var(--b);--pink:var(--b);--orange:var(--s);
+  --blue-t:#4aa3ff;--green-t:#4aa3ff;--purple-t:#c97cf5;--orange-t:var(--s);
+  --glass:rgba(28,28,32,.55);--glass-b:rgba(255,255,255,.1);--glass-hi:rgba(255,255,255,.12);
+  --corehi:rgba(10,132,255,.16);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 50px -18px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}*[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--label);font-family:var(--font);font-size:15px;line-height:1.47;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .5s var(--ease),color .5s var(--ease)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+svg{display:block}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--glass-hi),var(--shadow)}
+.card{background:var(--solid);border-radius:var(--r-l);box-shadow:var(--shadow);border:1px solid var(--cardline);min-width:0}
+.overline{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--label2)}
+.lift{transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.lift:hover{transform:translateY(-4px)}
+
+/* Navigation */
+.nav{position:fixed;z-index:50;top:12px;left:50%;transform:translateX(-50%);width:min(1120px,100% - 24px);height:58px;display:flex;align-items:center;gap:10px;padding:0 9px 0 10px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:-.02em;white-space:nowrap;line-height:1.2}
+.brand small{display:block;font-size:11px;color:var(--label2);font-weight:500;letter-spacing:0}
+.brandmark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--a)}
+.brandmark .icon{width:20px;height:20px;stroke-width:1.9}
+.navlinks{display:flex;gap:2px;margin:0 auto}
+.navlink{padding:8px 13px;border-radius:999px;font-size:13px;color:var(--label2);font-weight:500;transition:background .3s,color .3s;white-space:nowrap}
+.navlink:hover{color:var(--label)}
+.navlink.active{background:var(--fill);color:var(--label)}
+.navactions{display:flex;gap:6px;margin-left:auto}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:0;background:var(--fill2);display:grid;place-items:center;transition:background .2s,transform .3s var(--ease)}
+.iconbtn:hover{background:var(--fill)}.iconbtn:active{transform:scale(.9)}
+.iconbtn .icon{width:18px;height:18px}
+.menu-btn{display:none}
+.sheet{position:fixed;z-index:49;top:80px;left:12px;right:12px;border-radius:26px;padding:8px;display:grid;gap:2px}
+.sheet a{padding:14px 16px;border-radius:18px;font-size:17px;font-weight:500;display:flex;gap:12px;align-items:center}
+.sheet a .icon{color:var(--label2)}
+.sheet a:hover,.sheet a.active{background:var(--fill)}
+
+/* Hero */
+.hero{position:relative;padding:150px 0 30px;isolation:isolate}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 10px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--label2);margin-bottom:28px}
+.livedot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,132,255,.6)}70%{box-shadow:0 0 0 9px rgba(10,132,255,0)}100%{box-shadow:0 0 0 0 rgba(10,132,255,0)}}
+h1{font-size:clamp(46px,4.7vw,76px);line-height:.95;letter-spacing:-.055em;font-weight:700}
+h1 .grad{display:inline-block;padding-bottom:.1em;color:var(--a)}
+.lede{font-size:clamp(17px,1.6vw,21px);line-height:1.45;color:var(--label2);margin-top:24px;max-width:560px;letter-spacing:-.018em}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:500;background:var(--fill2);color:var(--label)}
+.chip .icon{width:15px;height:15px;color:var(--label2)}
+.art{position:relative;aspect-ratio:46/40;min-height:340px}
+.threads{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.threads path{fill:none;stroke:var(--a);stroke-width:.9;opacity:.5}
+.threads path.flow{stroke:var(--b);stroke-width:1.8;opacity:1;stroke-dasharray:2 18;animation:flow 7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-200}}
+.decision{position:absolute;right:0;bottom:0;width:min(330px,88%);border-radius:30px;padding:24px 24px 20px}
+.decision .big{color:var(--s);font-size:58px;font-weight:700;letter-spacing:-.055em;line-height:1;margin:14px 0 10px;font-variant-numeric:tabular-nums}
+.decision p{font-size:14px;color:var(--label2);line-height:1.45}
+.gate{display:flex;align-items:center;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--sep);font-size:12.5px;font-weight:600;color:var(--orange-t)}
+.gate i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+
+/* Ticker */
+.ticker{overflow:hidden;padding:30px 0 0;user-select:none}
+.ticker-track{display:flex;gap:42px;width:max-content;animation:marquee 70s linear infinite}
+.ticker span{font-size:clamp(34px,4.8vw,62px);font-weight:700;letter-spacing:-.045em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--sep2);line-height:1.15}
+.ticker span.es{-webkit-text-stroke:0;color:var(--b);opacity:.6}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.metric{padding:22px;display:flex;flex-direction:column;gap:12px;min-height:230px}
+.metric-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:13px;font-weight:600;color:var(--label2);line-height:1.3}
+.badge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.badge .icon{width:19px;height:19px}
+.ring{width:48px;height:48px;transform:rotate(-90deg);flex:none}
+.ring .rv{stroke-dashoffset:100;transition:stroke-dashoffset 1.8s var(--ease) .2s}
+.in .ring .rv{stroke-dashoffset:0}
+.metric-value{font-size:46px;font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.metric-value small{font-size:17px;font-weight:500;color:var(--label2);letter-spacing:-.02em}
+.metric-foot{font-size:12.5px;color:var(--label2);line-height:1.4;margin-top:auto}
+.metric-foot .ok{color:var(--green-t);font-weight:600}
+.mbars{display:grid;gap:7px}
+.mbar{display:grid;grid-template-columns:60px 1fr 40px;gap:8px;align-items:center;font-size:11.5px;color:var(--label2)}
+.mbar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--label)}
+.track{height:7px;border-radius:99px;background:var(--fill2);overflow:hidden}
+.track b{display:block;height:100%;border-radius:inherit;width:var(--w);background:var(--bar,var(--a));transform-origin:left;transform:scaleX(0);transition:transform 1.5s var(--ease) .25s}
+.in .track b{transform:scaleX(1)}
+
+/* Sections */
+.section{padding:130px 0 0}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.kicker{font-size:15px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em;display:flex;gap:10px;align-items:center}
+.kicker b{font-variant-numeric:tabular-nums;font-weight:700}
+.shead h2{font-size:clamp(38px,5.2vw,64px);font-weight:700;letter-spacing:-.05em;line-height:1.02}
+.shead p{font-size:19px;color:var(--label2);margin-top:12px;max-width:560px;letter-spacing:-.018em}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;background:var(--fill2);color:var(--label2);white-space:nowrap}
+.pill.good{background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green-t)}
+.pill.warn{background:color-mix(in srgb,var(--orange) 15%,transparent);color:var(--orange-t)}
+.pill.info{background:color-mix(in srgb,var(--blue) 13%,transparent);color:var(--blue-t)}
+.pill.violet{background:color-mix(in srgb,var(--purple) 14%,transparent);color:var(--purple-t)}
+
+/* Workflow */
+.wf{padding:30px;border-radius:var(--r-xl);position:relative;overflow:hidden}
+.wf-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.models{display:flex;gap:8px;flex-wrap:wrap}
+.model{display:flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--fill2);font-size:13px;font-weight:600}
+.model span{color:var(--label2);font-weight:500}
+.mk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;line-height:1}
+.mk .icon{width:15px;height:15px;stroke-width:2}
+.wf-sub{font-size:13px;color:var(--label2)}
+.wf-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center;margin-top:16px}
+.orbit{position:relative;width:100%;max-width:560px;aspect-ratio:1;margin:auto}
+.orbit-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring-track{fill:none;stroke:var(--sep2);stroke-width:.28;stroke-dasharray:.5 1.3}
+.ring-prog{fill:none;stroke:var(--a);stroke-width:.85;stroke-linecap:round;transition:stroke-dasharray .9s var(--ease)}
+.core{position:absolute;inset:24%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--fill2);padding:10px}
+.cnum{font-size:clamp(56px,10vw,104px);font-weight:700;letter-spacing:-.065em;line-height:.9;color:var(--a);font-variant-numeric:tabular-nums;padding:0 .06em .04em 0}
+.cname{font-size:clamp(15px,1.9vw,21px);font-weight:700;letter-spacing:-.025em;margin-top:8px}
+.csub{font-size:12px;color:var(--label2);margin-top:2px}
+.node{position:absolute;width:clamp(44px,8vw,58px);height:clamp(44px,8vw,58px);transform:translate(-50%,-50%);border:0;background:none;padding:0}
+.bubble{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--solid);border:1px solid var(--sep);box-shadow:var(--shadow);color:var(--label2);transition:transform .5s var(--ease),background .4s,color .4s,box-shadow .4s}
+.node:hover .bubble{transform:scale(1.08);color:var(--label)}
+.node.selected .bubble{background:var(--a);color:#fff;border-color:transparent;transform:scale(1.14)}
+.node .lbl{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:12.5px;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.node .lbl small{display:block;font-size:10.5px;color:var(--label3);font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:1px}
+.node.selected .lbl{color:var(--blue-t)}
+.insp h3{font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.04em;line-height:1.06;margin:12px 0 14px}
+.insp p{font-size:16.5px;color:var(--label2);line-height:1.55;letter-spacing:-.015em}
+.detail{margin-top:22px;padding:18px 20px;border-radius:20px;background:var(--fill2)}
+.detail .overline{font-size:10.5px}
+.detail strong{display:block;font-size:14.5px;margin:6px 0 4px;letter-spacing:-.01em}
+.detail span{font-size:13.5px;color:var(--label2)}
+.swap{animation:swap .6s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+.stepper{display:flex;gap:8px;margin-top:22px;align-items:center}
+.stepper span{font-size:12.5px;color:var(--label2);margin-left:6px}
+.loopnote{display:flex;align-items:center;gap:9px;margin-top:24px;padding-top:18px;border-top:1px solid var(--sep);font-size:13.5px;color:var(--purple-t);font-weight:600}
+.loopnote .icon{width:17px;height:17px;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Quality */
+.qgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
+.chart-card,.gatecard{padding:26px}
+.ctitle{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.ctitle h3{font-size:21px;font-weight:700;letter-spacing:-.03em}
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:2px;background:var(--fill);border-radius:10px}
+.seg .thumb{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);background:var(--solid);border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);transition:transform .45s var(--ease)}
+html[data-theme=dark] .seg .thumb{background:#636366}
+.seg[data-i="1"] .thumb{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;border:0;background:none;padding:6px 16px;font-size:13px;font-weight:500;white-space:nowrap;border-radius:8px}
+.seg button.active{font-weight:600}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;overflow:visible}
+.chart svg text{font-family:var(--font);fill:var(--label3);font-size:11px}
+.gridline{stroke:var(--sep);stroke-width:1}
+.point{cursor:help;outline:none}
+.point:focus .pt{stroke-width:5}
+.path{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.2s var(--ease) forwards}
+.area{opacity:0;animation:fade 1s .5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:.12}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--label2);margin-top:8px}
+.legend span{display:flex;gap:6px;align-items:center}
+.legend i{width:8px;height:8px;border-radius:50%}
+.tooltip{position:absolute;pointer-events:none;font-size:12px;padding:9px 12px;border-radius:12px;z-index:6;max-width:200px;transform:translate(-50%,-115%);color:var(--label);font-weight:500}
+.switchrow{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--label2);margin-top:18px;cursor:pointer}
+.switch{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:14px;background:var(--fill);position:relative;flex:none;margin:0;cursor:pointer;transition:background .3s}
+.switch:before{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .35s var(--ease)}
+.switch:checked{background:var(--green)}
+.switch:checked:before{transform:translateX(18px)}
+.chart-note{margin-top:16px;padding-top:14px;border-top:1px solid var(--sep);font-size:12.5px;color:var(--label2)}
+.gatecard{display:flex;flex-direction:column}
+.gatebig{font-size:76px;font-weight:700;letter-spacing:-.065em;line-height:1;margin:20px 0 6px;font-variant-numeric:tabular-nums}
+.gatebig span{font-size:22px;letter-spacing:-.03em;font-weight:600;color:var(--label2);margin-left:4px}
+.gatecard .sub{font-size:13px;color:var(--label2);margin-bottom:16px}
+.trow{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid var(--sep);font-size:14px}
+.trow span{color:var(--label2)}.trow b{font-weight:600;white-space:nowrap}
+.attr{margin-top:10px;padding:18px;border-radius:20px;background:var(--fill2)}
+.attr strong{font-size:13.5px;font-weight:600}
+.dots{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin:14px 0 12px}
+.dot{aspect-ratio:1;border-radius:50%;background:var(--fill);transform:scale(0);transition:transform .6s var(--ease);transition-delay:var(--d)}
+.dot.t{background:var(--b)}
+.in .dot{transform:scale(1)}
+.attr .legend{margin:0}
+.attr p{font-size:12.5px;color:var(--label2);margin-top:10px}
+.rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.round{padding:24px;display:flex;flex-direction:column}
+.rowtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.round h3{font-size:19px;font-weight:700;letter-spacing:-.025em}
+.games{font-size:13px;color:var(--label2);margin:8px 0 20px;min-height:40px}
+.rscore{font-size:34px;font-weight:700;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.05;margin-top:auto}
+.rsub{font-size:12.5px;color:var(--label2);margin-top:4px}
+.disc{margin-top:18px;display:flex;align-items:center;gap:4px;border:0;background:none;padding:0;color:var(--blue-t);font-size:13.5px;font-weight:600;align-self:flex-start}
+.disc .icon{width:16px;height:16px;transition:transform .4s var(--ease)}
+.disc[aria-expanded=true] .icon{transform:rotate(90deg)}
+.extra{font-size:13px;color:var(--label2);margin-top:14px;padding-top:14px;border-top:1px solid var(--sep);line-height:1.55}
+
+/* History */
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tl-card,.ver{padding:26px}
+.ctitle .tiny,.tiny{font-size:12.5px;color:var(--label2)}
+.timeline{margin-top:8px}
+.event{display:grid;grid-template-columns:80px 18px 1fr;gap:12px}
+.edate{font-size:12.5px;font-weight:600;color:var(--label2);padding-top:1px;font-variant-numeric:tabular-nums}
+.enode{position:relative;display:flex;justify-content:center}
+.enode:before{content:"";width:12px;height:12px;border-radius:50%;margin-top:4px;background:var(--solid);border:3px solid var(--c);z-index:1;box-sizing:border-box}
+.event:not(:last-child) .enode:after{content:"";position:absolute;top:18px;bottom:2px;width:2px;border-radius:2px;background:var(--c);opacity:.35}
+.event strong{font-size:14.5px;font-weight:600;display:block;letter-spacing:-.015em}
+.event p{font-size:13px;color:var(--label2);padding-bottom:18px}
+.ver{display:flex;flex-direction:column}
+.vtabs{display:flex;gap:6px;overflow-x:auto;padding:2px;margin:16px -2px;scrollbar-width:none}
+.vtabs::-webkit-scrollbar{display:none}
+.vtabs button{flex:none;border:0;background:var(--fill2);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--label2);transition:background .3s,color .3s}
+.vtabs button:hover{background:var(--fill)}
+.vtabs button.active{background:var(--a);color:#fff}
+.vview{position:relative;flex:1;border-radius:24px;padding:26px;overflow:hidden;min-height:280px;background:var(--fill2);isolation:isolate}
+.vbig{position:absolute;right:-8px;bottom:-30px;font-size:clamp(120px,15vw,180px);font-weight:800;letter-spacing:-.075em;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--sep2);pointer-events:none;white-space:nowrap;z-index:-1}
+.vview h3{font-size:26px;font-weight:700;letter-spacing:-.035em;margin:8px 0 8px}
+.vview p{font-size:14.5px;color:var(--label2);max-width:420px}
+.why{margin-top:18px;padding-top:14px;border-top:1px solid var(--sep);font-size:13px;color:var(--label2);max-width:420px}
+.why b{color:var(--label);font-weight:600;display:block;margin-bottom:2px}
+
+/* Lessons */
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lesson{padding:26px}
+.squircle{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;margin-bottom:22px;background:var(--sa)}
+.squircle .icon{width:26px;height:26px;stroke-width:1.9}
+.lesson h3{font-size:19px;font-weight:700;letter-spacing:-.025em;margin-bottom:6px}
+.lesson p{font-size:14px;color:var(--label2)}
+
+/* Roadmap */
+.road{padding:6px 26px}
+.task{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--sep)}
+.task:last-child{border:0}
+.tidx{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--fill2);font-size:13px;font-weight:700;color:var(--label2);font-variant-numeric:tabular-nums}
+.task.final .tidx{background:var(--s);color:#1a1205}
+.task strong{font-size:15.5px;font-weight:600;display:block;letter-spacing:-.015em}
+.task p{font-size:13.5px;color:var(--label2);margin-top:2px}
+
+.source{margin-top:110px;padding:28px 0 70px;border-top:1px solid var(--sep);font-size:12px;color:var(--label3);line-height:1.65}
+.source .sig{display:flex;align-items:center;gap:10px;color:var(--label);font-size:13px;font-weight:600;margin-bottom:12px}
+.source .brandmark{width:28px;height:28px;border-radius:9px}
+.source .brandmark .icon{width:15px;height:15px}
+
+/* Reveal */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:1060px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.qgrid{grid-template-columns:1fr}.rounds{grid-template-columns:1fr}.games{min-height:0}.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-grid{grid-template-columns:1fr;gap:30px}.orbit{max-width:520px}}
+@media(max-width:920px){.navlinks{display:none}.menu-btn{display:grid}}
+@media(min-width:921px){.sheet{display:none!important}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.art{min-height:0;aspect-ratio:46/36}.hgrid{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 32px)}.hero{padding-top:112px}.brand small{display:none}
+  .art{aspect-ratio:auto;display:flex;flex-direction:column}.threads{position:relative;height:240px}.decision{position:relative;width:100%;margin-top:-36px}
+  .metrics{gap:10px}.metric{padding:16px;min-height:200px}.metric-value{font-size:34px}.ring{width:40px;height:40px}.badge{width:34px;height:34px}.mbar{grid-template-columns:48px 1fr 32px;font-size:10.5px}
+  .section{padding-top:90px}.shead p{font-size:17px}
+  .wf{padding:18px;border-radius:28px}.chart-card,.gatecard,.round,.tl-card,.ver,.lesson{padding:20px}.road{padding:2px 18px}
+  .lessons{grid-template-columns:1fr}.task{grid-template-columns:38px 1fr;gap:12px}.task .pill{grid-column:2;justify-self:start}
+  .node .lbl{font-size:11px;top:calc(100% + 6px)}.node .lbl small{font-size:9.5px}.node .icon{width:18px;height:18px}
+  .event{grid-template-columns:66px 16px 1fr;gap:9px}.gatebig{font-size:62px}
+}
+@media(max-width:400px){.metrics{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}.path{stroke-dashoffset:0}.area{opacity:.12}}
+@media print{
+  .nav,.sheet,.ticker,.seg,.switchrow,.disc,.stepper,body:after{display:none!important}
+  .js .reveal{opacity:1!important;transform:none!important}.track b,.dot{transform:none!important}.ring .rv{stroke-dashoffset:0!important}
+  .extra[hidden]{display:block!important}
+  .hero{padding-top:10px}.section{padding-top:40px}.card,.glass{box-shadow:none;break-inside:avoid}
+  html[data-theme=dark]{--bg:#fff;--solid:#fff;--label:#1d1d1f;--label2:#555;--label3:#777;--sep:rgba(0,0,0,.15);--sep2:rgba(0,0,0,.2);--fill:rgba(0,0,0,.1);--fill2:rgba(0,0,0,.05);--glass:#fff;--glass-b:rgba(0,0,0,.1)}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="nav glass" id="top">
+  <a class="brand" href="#overview"><span class="brandmark" data-icon="layers"></span><span>Translation Lab<small>Ignition LatAm</small></span></a>
+  <nav class="navlinks" aria-label="Sections">
+    <a class="navlink active" href="#overview" data-nav="overview">Overview</a>
+    <a class="navlink" href="#workflow" data-nav="workflow">Workflow</a>
+    <a class="navlink" href="#quality" data-nav="quality">Quality &amp; results</a>
+    <a class="navlink" href="#history" data-nav="history">Evolution</a>
+    <a class="navlink" href="#insights" data-nav="insights">Learnings</a>
+    <a class="navlink" href="#roadmap" data-nav="roadmap">Next steps</a>
+  </nav>
+  <div class="navactions">
+    <button class="iconbtn" id="print" aria-label="Print dashboard" title="Print / save PDF" data-icon="printer"></button>
+    <button class="iconbtn menu-btn" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="sheet" data-icon="menu"></button>
+  </div>
+</header>
+<nav class="sheet glass" id="sheet" hidden aria-label="Sections">
+  <a href="#overview" data-nav="overview"><span data-icon="grid"></span>Overview</a>
+  <a href="#workflow" data-nav="workflow"><span data-icon="flow"></span>Workflow</a>
+  <a href="#quality" data-nav="quality"><span data-icon="chart"></span>Quality &amp; results</a>
+  <a href="#history" data-nav="history"><span data-icon="clock"></span>Evolution</a>
+  <a href="#insights" data-nav="insights"><span data-icon="spark"></span>Learnings</a>
+  <a href="#roadmap" data-nav="roadmap"><span data-icon="flag"></span>Next steps</a>
+</nav>
+
+<main>
+<section id="overview" class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="eyebrow glass"><span class="livedot"></span>Batch 4 prompts ready · Localization research 2026</div>
+        <h1>Better translation.<br><span class="grad">Less manual QA.</span></h1>
+        <p class="lede">How Ignition LatAm is testing Claude and ChatGPT, turning reviewer feedback into written rules, and validating quality before investing in memoQ AI.</p>
+        <div class="hero-meta">
+          <span class="chip"><span data-icon="globe"></span>EN (US) → ES (LatAm)</span>
+          <span class="chip"><span data-icon="clock"></span>Internal research snapshot · 14 December 2026</span>
+        </div>
+      </div>
+      <div class="art reveal" style="transition-delay:.15s">
+        <svg class="threads" viewBox="0 0 460 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          
+          <g id="threads"></g>
+          <text x="2" y="24" style="fill:var(--label2);font-size:11px;font-weight:600;letter-spacing:.14em;font-family:var(--font)">EN · US</text>
+          <text x="458" y="24" text-anchor="end" style="fill:var(--label2);font-size:11px;font-weight:600;letter-spacing:.14em;font-family:var(--font)">ES · LATAM</text>
+        </svg>
+        <div class="decision glass">
+          <div class="overline">The business question</div>
+          <div class="big">€50,000</div>
+          <p>Approximate memoQ AI module cost. Prove the workflow meets the stricter quality target before making the investment.</p>
+          <div class="gate"><i></i>Decision gate · Not yet reached</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+  <div class="wrap">
+    <div class="metrics">
+      <article class="card metric reveal lift">
+        <div class="metric-top">Latest reported score
+          <svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" style="stroke:var(--fill)" stroke-width="6"/><circle class="rv" cx="24" cy="24" r="19" fill="none" style="stroke:var(--a)" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="99.19 100"/></svg>
+        </div>
+        <div class="metric-value">0.9919</div>
+        <div class="metric-foot"><span class="ok">Above 0.98 LISA pass mark</span> · combined Batch 3 report</div>
+      </article>
+      <article class="card metric reveal lift" style="transition-delay:.08s">
+        <div class="metric-top">Errors / 1,000 words<span class="badge" style="--c:var(--blue)" data-icon="activity"></span></div>
+        <div class="metric-value">~8 <small>vs ~20</small></div>
+        <div class="mbars">
+          <div class="mbar">Sample 1<div class="track"><b style="--w:82%;--bar:var(--fill)"></b></div><em>~20</em></div>
+          <div class="mbar">Batch 3<div class="track"><b style="--w:32%"></b></div><em>~8</em></div>
+        </div>
+        <div class="metric-foot">~2.4 excluding two new terminology preferences</div>
+      </article>
+      <article class="card metric reveal lift" style="transition-delay:.16s">
+        <div class="metric-top">Major / critical points<span class="badge" style="--c:var(--a)" data-icon="shield"></span></div>
+        <div class="metric-value">0</div>
+        <div class="mbars">
+          <div class="mbar">Minor<div class="track"><b style="--w:100%;--bar:var(--b)"></b></div><em>37</em></div>
+          <div class="mbar">Major<div class="track"><b style="--w:0%"></b></div><em>0</em></div>
+          <div class="mbar">Critical<div class="track"><b style="--w:0%"></b></div><em>0</em></div>
+        </div>
+        <div class="metric-foot">All 37 reported Batch 3 points were minor</div>
+      </article>
+      <article class="card metric reveal lift" style="transition-delay:.24s">
+        <div class="metric-top">File integrity<span class="badge" style="--c:var(--green)" data-icon="seal"></span></div>
+        <div class="metric-value">0 <small>broken files</small></div>
+        <div class="metric-foot">Every re-import into memoQ succeeded</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="workflow">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div><div class="kicker" style="color:var(--blue-t)"><b>01</b> System</div><h2>Inside the workflow</h2><p>Select any stage to explore its inputs, controls and outputs.</p></div>
+      <span class="pill info">Translation v3.0 · QA v1.3</span>
+    </div>
+    <div class="card wf reveal">
+      <div class="wf-top">
+        <div class="models">
+          <div class="model"><span class="mk" style="background:var(--fill)">✳</span>Claude <span>Opus 5.5</span></div>
+          <div class="model"><span class="mk" style="background:var(--fill)" data-icon="knot"></span>ChatGPT <span>GPT-6.2</span></div>
+        </div>
+        <div class="wf-sub">Identical inputs · Blind comparison · Human-in-the-loop</div>
+      </div>
+      <div class="wf-grid">
+        <div class="orbit" id="orbit" role="group" aria-label="Translation workflow stages">
+          <svg class="orbit-svg" viewBox="0 0 100 100" aria-hidden="true">
+            
+            <circle class="ring-track" cx="50" cy="50" r="38"/>
+            <circle class="ring-prog" id="ringprog" cx="50" cy="50" r="38" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 50 50)"/>
+            <g id="comet"><circle r="2.6" style="fill:var(--purple);opacity:.18"><animateMotion dur="16s" repeatCount="indefinite" path="M50 12 a38 38 0 1 1 0 76 a38 38 0 1 1 0 -76"/></circle><circle r=".9" style="fill:var(--purple)"><animateMotion dur="16s" repeatCount="indefinite" path="M50 12 a38 38 0 1 1 0 76 a38 38 0 1 1 0 -76"/></circle></g>
+          </svg>
+          <div class="core" aria-hidden="true"><div class="cnum" id="cnum">02</div><div class="cname" id="cname"></div><div class="csub" id="csub"></div></div>
+        </div>
+        <div>
+          <div class="insp" id="inspector" aria-live="polite"></div>
+          <div class="stepper">
+            <button class="iconbtn" id="prev" aria-label="Previous stage" data-icon="chevl"></button>
+            <button class="iconbtn" id="next" aria-label="Next stage" data-icon="chev"></button>
+            <span id="stepcount"></span>
+          </div>
+          <div class="loopnote"><span data-icon="refresh"></span>Reviewer feedback → rules → next prompt version</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="quality">
+  <div class="wrap">
+    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>02</b> Performance</div><h2>Quality, measured.</h2><p>Three rounds reviewed. A more demanding benchmark is now in place.</p></div></div>
+    <div class="qgrid">
+      <article class="card chart-card reveal">
+        <div class="ctitle"><h3 id="chart-title">Errors per 1,000 words</h3>
+          <div class="seg" id="seg" data-i="0" role="group" aria-label="Chart metric"><span class="thumb"></span><button class="active" id="errors" aria-pressed="true">Errors</button><button id="scores" aria-pressed="false">LISA scores</button></div>
+        </div>
+        <div class="chart" id="chart"><div class="tooltip glass" id="tooltip" hidden></div><svg id="plot" viewBox="0 0 560 270" role="img" aria-label="Quality results by test round"></svg></div>
+        <div id="legend" class="legend"></div>
+        <label class="switchrow" id="adjust-row"><input type="checkbox" class="switch" role="switch" id="adjust"> Show Batch 3 without the two new terminology rules</label>
+        <div class="chart-note" id="chart-note"></div>
+      </article>
+      <article class="card gatecard reveal" style="transition-delay:.1s">
+        <div class="ctitle" style="margin:0"><h3>The new quality gate</h3><span class="pill warn">Not yet met</span></div>
+        <div class="gatebig">1–2<span>minor</span></div>
+        <div class="sub">Maximum errors per 1,000 words, proposed standard</div>
+        <div class="trow"><span>Original LISA threshold</span><b>0.98 / 20 points</b></div>
+        <div class="trow"><span>Major or critical errors</span><b style="color:var(--green-t)">Zero required</b></div>
+        <div class="trow"><span>Ultimate AI target</span><b>Zero errors</b></div>
+        <div class="attr">
+          <div style="display:flex;justify-content:space-between;gap:8px"><strong>Batch 3 · error attribution</strong><span class="tiny">~26 of 37 · ~70%</span></div>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+          <div class="legend"><span><i style="background:var(--purple)"></i>Two new terminology preferences</span><span><i style="background:var(--fill)"></i>Other minor points</span></div>
+          <p>Two previously unwritten terminology preferences accounted for approximately 26 minor points in the combined review.</p>
+        </div>
+      </article>
+    </div>
+    <div class="rounds" id="rounds"></div>
+  </div>
+</section>
+
+<section class="section" id="history">
+  <div class="wrap">
+    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>03</b> Evolution</div><h2>From v1 to v3.0</h2><p>Each review becomes an improvement to the system.</p></div></div>
+    <div class="hgrid">
+      <article class="card tl-card reveal"><div class="ctitle"><h3>Milestones</h3><span class="tiny">29 Oct – 10 Dec</span></div><div class="timeline" id="timeline"></div></article>
+      <article class="card ver reveal" style="transition-delay:.1s">
+        <div class="ctitle" style="margin:0"><h3>Prompt version explorer</h3><span class="pill good">v3.0 ready</span></div>
+        <p class="tiny" style="margin-top:6px">Select a release to inspect what changed and why.</p>
+        <div class="vtabs" id="version-tabs" role="group" aria-label="Prompt versions"></div>
+        <div id="version-view" class="vview" aria-live="polite"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="insights">
+  <div class="wrap">
+    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>04</b> Findings</div><h2>What the test taught us</h2><p>System improvements matter as much as model choice.</p></div></div>
+    <div class="lessons" id="lessons"></div>
+  </div>
+</section>
+
+<section class="section" id="roadmap">
+  <div class="wrap">
+    <div class="shead reveal"><div><div class="kicker" style="color:var(--blue-t)"><b>05</b> Decision path</div><h2>What happens next</h2><p>Current status and remaining work as of 14 December 2026.</p></div></div>
+    <div class="card road reveal" id="tasks"></div>
+    <footer class="source">
+      <div class="sig"><span class="brandmark" data-icon="layers"></span>Translation Lab · Ignition LatAm</div>
+      Source: <em>How We Got Here – AI Translation Test (14 Dec 2026)</em>, sections 1–11. This is a static research snapshot, not a live connection to memoQ or the AI providers. The Batch 3 combined score covers Wild Heist Cashout and Year of the Rabbit; Big Bass reports remain incomplete. Chart values marked approximate are reported estimates. Brand names are identifiers, not official branded assets.
+    </footer>
+  </div>
+</section>
+</main>
+
+<script>
+const icons={layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z M3 12l9 5 9-5 M3 16l9 5 9-5"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',flow:'<rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v7a2 2 0 0 0 2 2H14 M10 6h7a2 2 0 0 1 2 2v7"/>',chart:'<path d="M3 3v18h18 M6 15l5-6 4 3 6-7"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',spark:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/>',flag:'<path d="M5 21V4m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/>',moon:'<path d="M20 15.2A9 9 0 0 1 8.8 4a9 9 0 1 0 11.2 11.2Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>',printer:'<path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7zM17 11h1"/>',activity:'<path d="M2 12h4l3-7 4 14 3-7h6"/>',shield:'<path d="M12 3 4 6v6c0 5 4 8 8 10 4-2 8-5 8-10V6l-8-3Z M8 12l3 3 5-6"/>',seal:'<path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>',export:'<path d="M13 3H5v18h14v-7M12 10h9m-4-4 4 4-4 4M8 15h4"/>',chat:'<path d="M4 4h16v12H9l-5 4V4Z M8 8h8m-8 4h5"/>',check:'<path d="m3 6 2 2 4-4m3 2h9M3 13l2 2 4-4m3 2h9M3 20l2 2 4-4m3 2h9"/>',edit:'<path d="M13 3H5v18h14v-8m-9 3 1-4 8-8 3 3-8 8-4 1Z"/>',code:'<path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/>',import:'<path d="M5 3h14v18H5zM12 5v10m-4-4 4 4 4-4"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/>',refresh:'<path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5m-4 8a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/>',book:'<path d="M12 5c-3-3-6-3-9-2v16c3-1 6-1 9 2 3-3 6-3 9-2V3c-3-1-6-1-9 2v16"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',knot:'<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Zm0 0v9l8 4.5m-8-4.5L4 16.5m0-9 8 4.5 8-4.5"/>',chev:'<path d="m9 5 7 7-7 7"/>',chevl:'<path d="m15 5-7 7 7 7"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>'};
+const ico=n=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[n]||icons.file}</svg>`;
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=ico(e.dataset.icon));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Hero threads */
+(()=>{let p='';const N=26;for(let i=0;i<N;i++){const t=i/(N-1)-.5,y0=170+t*250,y3=170-t*250,c1=170+t*36,c2=170-t*70;p+=`<path class="${i%5===2?'flow':''}" style="animation-delay:${(-i*.41).toFixed(2)}s" d="M-10 ${y0.toFixed(1)} C 170 ${c1.toFixed(1)}, 290 ${c2.toFixed(1)}, 470 ${y3.toFixed(1)}"/>`}document.getElementById('threads').innerHTML=p})();
+
+/* Ticker */
+(()=>{const w=[['Translation','Traducción'],['Quality','Calidad'],['Review','Revisión'],['Rules','Reglas'],['Style','Estilo'],['Precision','Precisión']];const one=w.map(([e,s])=>`<span>${e}</span><span class="es">${s}</span>`).join('');document.getElementById('ticker').innerHTML=one+one})();
+
+/* Workflow orbit */
+const stages=[['export','Export','memoQ · bilingual file','Prepare the source file','Export the bilingual file from memoQ with the Spanish target cells empty. Both models receive identical source material, rules and prompts.','Input / output','English source → bilingual file, ready for target-cell translation.'],['chat','Translate','New chat · v3.0','Run the two models independently','Claude Opus 5.5 and ChatGPT GPT-6.2 translate in fresh chats with the bilingual file, term base and translation prompt v3.0. Each model runs its own checklist and file checks.','Fair comparison','Sample A = Claude; Sample B = ChatGPT. Model identities are hidden from reviewers.'],['check','Human check','Model report','Review the model’s report','A person checks the model’s report before the next stage. The objective is minimal human intervention, not removing human oversight.','Control','Human verification before proofreading.'],['edit','Proofread','New chat · v1.3','A separate proofreading pass','Run proofreading prompt v1.3 in a fresh chat. Make minimal edits and return a transparent list of changes and queries.','Output','CHANGES and QUERIES lists, plus the proofread bilingual file.'],['code','Validate','Human + script','Independent verification','A human reviews the changes, then the independent script compares the output with the original file.','Control','Confirm file integrity independently of the model’s own checks.'],['import','Re-import','memoQ','Return to memoQ','Import the bilingual file back into memoQ. No files have broken on re-import in the test to date.','Output','Translated content ready for professional linguistic QA.'],['users','Blind LQA','LISA quality model','Independent human scoring','Professional reviewers score translations blind using LISA. From Batch 4, two reviewers assess each document; unresolved conflicts go to Irina.','Quality gate','0.98 original pass mark; proposed target: 1–2 minor errors / 1,000 words and no major or critical errors.'],['refresh','Improve rules','Versioned feedback','Close the learning loop','Log every error against the rule it breaks. Clarify missing rules, resolve conflicts and update the prompt version for the next round.','Output','New written rules, aligned reviewer guidance and an updated prompt.']];
+const orbit=document.getElementById('orbit'),nodes=[];
+stages.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/4,b=document.createElement('button');b.className='node';b.style.left=(50+38*Math.cos(a)).toFixed(2)+'%';b.style.top=(50+38*Math.sin(a)).toFixed(2)+'%';b.setAttribute('aria-label',`Stage ${i+1}: ${s[1]}`);b.innerHTML=`<span class="bubble">${ico(s[0])}</span><span class="lbl"><small>0${i+1}</small>${s[1]}</span>`;b.onclick=()=>selectStep(i);b.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();const j=(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:7))%8;selectStep(j);nodes[j].focus()}});orbit.append(b);nodes.push(b)});
+let selected=0;
+function selectStep(i){selected=i;nodes.forEach((b,j)=>{b.classList.toggle('selected',i===j);b.setAttribute('aria-pressed',i===j)});const s=stages[i];
+  document.getElementById('cnum').textContent='0'+(i+1);document.getElementById('cname').textContent=s[1];document.getElementById('csub').textContent=s[2];
+  document.getElementById('ringprog').setAttribute('stroke-dasharray',`${(i*12.5).toFixed(1)} 100`);
+  document.getElementById('stepcount').textContent=`Stage ${i+1} of 8`;
+  const ins=document.getElementById('inspector');ins.classList.remove('swap');void ins.offsetWidth;ins.classList.add('swap');
+  ins.innerHTML=`<div class="overline">Stage 0${i+1} / 08 · ${s[1]}</div><h3>${s[3]}</h3><p>${s[4]}</p><div class="detail"><div class="overline">${s[5]}</div><strong>${s[1]} · ${s[2]}</strong><span>${s[6]}</span></div>`}
+document.getElementById('prev').onclick=()=>selectStep((selected+7)%8);
+document.getElementById('next').onclick=()=>selectStep((selected+1)%8);
+selectStep(1);
+if(reduce)document.getElementById('comet').remove();
+
+/* Rounds */
+const rounds=[['Sample 1','Wild Heart','0.9799 / 0.9790','~20–21','Fail','Claude / GPT-6 · ~1,100–1,200 words per sample. 25 minor issues, no meaning or terminology errors. Capitalization, italics and percentage spacing became explicit rules.'],['Batch 2','Wild Ape · Songkran Splash · Journey to the Wealth','0.9941 / 0.9938','~6','Pass','Claude / GPT-6 · ~3,559 words per sample. About 40% of repeated errors arose from the reference materials. Adjusted scores after duplicate and empty entries are set aside: ~0.9952 / ~0.9946.'],['Batch 3','Big Bass Mission Fishin’ · Wild Heist Cashout · Year of the Rabbit','0.9919','~8','Pass','Combined report for Wild Heist Cashout and Year of the Rabbit only. Per-model estimates after row 23 removal: Claude ~0.991; GPT-6.2 ~0.993. Big Bass Sample A has comments only; Sample B review remains outstanding. ~2.4 errors per 1,000 excluding new terminology preferences.']];
+document.getElementById('rounds').innerHTML=rounds.map((r,i)=>`<article class="card round reveal lift" style="transition-delay:${i*.08}s"><div class="rowtop"><h3>${r[0]}</h3><span class="pill ${i?'good':'warn'}">${r[4]} · 0.98 gate</span></div><p class="games">${r[1]}</p><div class="rscore">${r[2]}</div><div class="rsub">${r[3]} errors / 1,000 words${i===2?' · combined score':''}</div><button class="disc" aria-expanded="false" aria-controls="extra${i}"><span class="dl">View round details</span>${ico('chev')}</button><div class="extra" id="extra${i}" hidden>${r[5]}</div></article>`).join('');
+document.querySelectorAll('.disc').forEach(b=>b.onclick=()=>{const e=document.getElementById(b.getAttribute('aria-controls'));e.hidden=!e.hidden;b.setAttribute('aria-expanded',!e.hidden);b.querySelector('.dl').textContent=e.hidden?'View round details':'Hide round details'});
+
+/* Attribution dots */
+document.getElementById('dots').innerHTML=Array.from({length:37},(_,i)=>`<i class="dot${i<26?' t':''}" style="--d:${(i*.025).toFixed(3)}s"></i>`).join('');
+
+/* Timeline */
+const events=[['29–30 Oct','First test','Sample 1 translated with v1; clean re-imports.'],['3–4 Nov','House style becomes explicit','First review: 0.9799. Prompt v2.2 and term base updated.'],['18 Nov','Both models pass','Batch 2: 0.9941 / 0.9938.'],['19–24 Nov','Pipeline redesigned','Rules rebuilt; independent proofreading added.'],['24–25 Nov','Full pipeline tested','Six files pass automated checks; sent for blind review.'],['26 Nov','Higher quality bar','1–2 minor errors per 1,000 words.'],['2 Dec','Spanish writer feedback','40 comments applied to v3.0 draft.'],['8–10 Dec','Reviewer alignment','Seven conflicts resolved; v3.0 and v1.3 finalized.']];
+const tc=['var(--a)','var(--a)','var(--a)','var(--a)','var(--b)','var(--b)','var(--b)','var(--b)'];
+document.getElementById('timeline').innerHTML=events.map((e,i)=>`<div class="event" style="--c:${tc[i]};--c2:${tc[Math.min(i+1,7)]}"><div class="edate">${e[0]}</div><div class="enode"></div><div><strong>${e[1]}</strong><p>${e[2]}</p></div></div>`).join('');
+
+/* Versions */
+const versions=[['1','29 October','First prompt','File rules, terminology, number formats and self-checks.','Give both AI models the same rules.'],['2 / 2.1','3 November','House-style update','Capitalization, style sections, italics and % spacing; Sample 2 terms.','Sample 1 reviewer feedback.'],['2.2','4 November','Confirmed decisions','Updated term base and confirmed localization decisions. Used for Batch 2.','Localization team answers.'],['2.3','19 November','Open questions','Incorporated Batch 2 feedback and flagged unresolved questions.','Batch 2 review.'],['2.4','24 November','Shared rules','Rebuilt punctuation and grammar into one shared block; introduced proofreading v1.0.','Research into rule writing and evaluation.'],['2.5','24 November','Full pipeline','Irina’s answers incorporated; proofreading v1.1. Used for Batch 3.','Confirmed house-style decisions.'],['3.0 draft','2 December','Writer review','All 40 comments applied, three new rules and proofreading v1.2.','Spanish writer’s feedback.'],['3.0','10 December','Ready for Batch 4','Reviewer conflicts resolved, Batch 3 lessons added and proofreading v1.3 finalized. Terminology preferences are provisional until January.','Batch 3 review and reviewer alignment.']];
+const vt=document.getElementById('version-tabs');
+versions.forEach((v,i)=>{const b=document.createElement('button');b.textContent='v'+v[0];b.onclick=()=>{version(i);vt.scrollTo({left:b.offsetLeft-vt.clientWidth/2+b.offsetWidth/2,behavior:reduce?'auto':'smooth'})};vt.append(b)});
+function version(i){[...vt.children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});const v=versions[i],el=document.getElementById('version-view');el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');el.innerHTML=`<div class="vbig" aria-hidden="true">v${v[0].replace(' draft','')}</div><div class="overline">${v[1]} 2026</div><h3>v${v[0]} · ${v[2]}</h3><p>${v[3]}</p><div class="why"><b>Why it changed</b>${v[4]}</div>`}
+version(7);requestAnimationFrame(()=>vt.scrollLeft=vt.scrollWidth);
+
+/* Lessons */
+const lessons=[['book','Write the rules down','The test found that many recurring errors arose from missing or contradictory guidance, not the models alone.','var(--a)','var(--b)'],['edit','Make each rule actionable','Define when it applies, why, a wrong and a right example, and mark house-style preferences.','var(--a)','var(--b)'],['target','Small details matter','Capitalization and punctuation drive scores at this level. Generic automatic quality scores cannot replace LQA.','var(--a)','var(--b)'],['refresh','One focused proofreading pass','Minimal edits in a separate chat help; more passes add little according to the test findings.','var(--a)','var(--b)'],['users','Align human reviewers','Seven conflicting points exposed the need for one shared standard and escalation to Irina.','var(--a)','var(--b)'],['shield','Validate the files independently','All files have re-imported into memoQ without breaking. Independent script checks support the workaround.','var(--a)','var(--b)']];
+document.getElementById('lessons').innerHTML=lessons.map((l,i)=>`<article class="card lesson reveal lift" style="transition-delay:${(i%3)*.08}s"><div class="squircle" style="--sa:${l[3]};--sb:${l[4]}">${ico(l[0])}</div><h3>${l[1]}</h3><p>${l[2]}</p></article>`).join('');
+
+/* Tasks */
+const tasks=[['Complete outstanding Batch 3 reports','Big Bass Sample A scored Excel report pending; Sample B review outstanding.','Open',''],['Run Batch 4','Translation v3.0 and proofreading v1.3 ready; awaiting documents. Two reviewers per document.','Ready / waiting','info'],['Send reviewer style sheet','Draft from Irina’s decisions and align both reviewers.','To do',''],['Request translation memory export','Add approved memoQ TM examples to the prompt.','To do',''],['Confirm terminology','January: win, prize, payout, Jackpot. Run a dedicated terminology round.','January','violet'],['Resolve remaining reference checks','Review animated = divertido; add five- and six-of-a-kind entries; Peter’s English multiplier check is open.','Open',''],['Test longer content','Validate the workflow on a longer piece in a later round.','Later',''],['Decide on the memoQ AI module','Only once results consistently meet the stricter quality target.','Decision gate','warn']];
+document.getElementById('tasks').innerHTML=tasks.map((t,i)=>`<div class="task${i===7?' final':''}"><div class="tidx">${String(i+1).padStart(2,'0')}</div><div><strong>${t[0]}</strong><p>${t[1]}</p></div><span class="pill ${t[3]}">${t[2]}</span></div>`).join('');
+
+/* Chart */
+let mode='errors';const plot=document.getElementById('plot'),tooltip=document.getElementById('tooltip'),chart=document.getElementById('chart'),adjust=document.getElementById('adjust');
+function setMode(m){mode=m;['errors','scores'].forEach(x=>{const b=document.getElementById(x);b.classList.toggle('active',x===m);b.setAttribute('aria-pressed',x===m)});document.getElementById('seg').dataset.i=m==='errors'?0:1;document.getElementById('adjust-row').hidden=m==='scores';renderChart()}
+document.getElementById('errors').onclick=()=>setMode('errors');document.getElementById('scores').onclick=()=>setMode('scores');adjust.onchange=renderChart;
+function renderChart(){tooltip.hidden=true;const err=mode==='errors',min=err?0:.975,max=err?25:1,vals=err?[0,5,10,15,20,25]:[.975,.98,.985,.99,.995,1],x=[112,286,460],y=v=>222-(v-min)/(max-min)*188;
+  let t='';
+  t+=vals.map(v=>`<line class="gridline" x1="54" y1="${y(v)}" x2="536" y2="${y(v)}"/><text x="45" y="${y(v)+4}" text-anchor="end">${err?v:v.toFixed(3)}</text>`).join('');
+  ['Sample 1','Batch 2','Batch 3'].forEach((l,i)=>t+=`<text x="${x[i]}" y="252" text-anchor="middle" style="font-weight:600">${l}</text>`);
+  const point=(px,py,c,label,display,dy=-14)=>`<g class="point" tabindex="0" role="img" aria-label="${label}" data-tip="${label}"><circle cx="${px}" cy="${py}" r="16" fill="transparent"/><circle class="pt" cx="${px}" cy="${py}" r="6" style="fill:var(--solid);stroke:${c};stroke-width:3"/><text x="${px}" y="${py+dy}" text-anchor="middle" style="fill:${c};font-weight:700;font-size:12.5px">${display}</text></g>`;
+  if(err){const a=[20.5,6,adjust.checked?2.4:8];
+    t+=`<rect x="54" y="${y(2)}" width="482" height="${222-y(2)}" rx="3" style="fill:var(--s);opacity:.12"/><line x1="54" x2="536" y1="${y(2)}" y2="${y(2)}" style="stroke:var(--s)" stroke-dasharray="4 4"/><text x="532" y="${y(2)-6}" text-anchor="end" style="fill:var(--s);font-size:10.5px;font-weight:600">Target ≤ 2</text>`;
+    t+=`<path class="area" d="M${x[0]} ${y(a[0])} L${x[1]} ${y(a[1])} L${x[2]} ${y(a[2])} L${x[2]} 222 L${x[0]} 222 Z" style="fill:var(--a);opacity:.12"/><path class="path" d="M${x[0]} ${y(a[0])} L${x[1]} ${y(a[1])} L${x[2]} ${y(a[2])}" fill="none" style="stroke:var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+    a.forEach((v,i)=>t+=point(x[i],y(v),'var(--blue)',`${['Sample 1','Batch 2','Batch 3'][i]}: ${i===0?'about 20–21':`about ${v}`} errors per 1,000 words${i===2&&adjust.checked?' excluding two new terminology rules':''}`,i===0?'~20–21':`~${v}`));
+    document.getElementById('chart-title').textContent='Errors per 1,000 words';
+    document.getElementById('legend').innerHTML=`<span><i style="background:var(--blue)"></i>Reported error rate</span><span><i style="background:var(--s)"></i>Proposed quality target</span>`;
+    document.getElementById('chart-note').textContent=adjust.checked?'Adjusted scenario only: excluding two new terminology rules, Batch 3 is approximately 2.4. This is not the original measured result.':'Batch 3 increased to approximately 8, primarily due to two new terminology preferences. The original LISA pass threshold is less strict than the proposed error target.'}
+  else{t+=`<line x1="54" x2="536" y1="${y(.98)}" y2="${y(.98)}" style="stroke:var(--s)" stroke-dasharray="4 4"/><text x="530" y="${y(.98)-7}" text-anchor="end" style="fill:var(--s);font-size:10.5px;font-weight:600">LISA pass 0.98</text>`;
+    const series=[[.9799,.9941,'var(--purple)','Claude',-13],[.9790,.9938,'var(--blue)','ChatGPT',22]];
+    series.forEach((s,j)=>{const o=j?5:-5;t+=`<path class="path" d="M${x[0]+o} ${y(s[0])} L${x[1]+o} ${y(s[1])}" fill="none" style="stroke:${s[2]}" stroke-width="2.6" stroke-linecap="round"/>`;[0,1].forEach(i=>t+=point(x[i]+o,y(s[i]),s[2],`${s[3]} · ${i?'Batch 2':'Sample 1'}: ${s[i].toFixed(4)}`,s[i].toFixed(4),s[4]))});
+    t+=point(x[2],y(.9919),'var(--label)','Batch 3: 0.9919 combined report for two games','0.9919');
+    document.getElementById('chart-title').textContent='LISA quality scores';
+    document.getElementById('legend').innerHTML=`<span><i style="background:var(--purple)"></i>Claude</span><span><i style="background:var(--blue)"></i>ChatGPT</span><span><i style="background:var(--label)"></i>Batch 3 combined</span>`;
+    document.getElementById('chart-note').textContent='Batch 3 is plotted separately because the 0.9919 report combines both models for two games; per-model scores are estimates and Big Bass review is incomplete.'}
+  plot.innerHTML=t;
+  plot.querySelectorAll('.point').forEach(g=>{const show=()=>{const r=g.querySelector('circle').getBoundingClientRect(),c=chart.getBoundingClientRect();tooltip.textContent=g.dataset.tip;tooltip.hidden=false;tooltip.style.left=Math.max(100,Math.min(c.width-100,r.left-c.left+r.width/2))+'px';tooltip.style.top=Math.max(50,r.top-c.top+6)+'px'};g.onmouseenter=show;g.onmouseleave=()=>tooltip.hidden=true;g.onfocus=show;g.onblur=()=>tooltip.hidden=true})}
+setMode('errors');
+
+/* Theme, print, navigation */
+document.getElementById('print').onclick=()=>window.print();
+const sheet=document.getElementById('sheet'),menu=document.getElementById('menu');
+const closeSheet=()=>{sheet.hidden=true;menu.setAttribute('aria-expanded','false')};
+menu.onclick=()=>{sheet.hidden=!sheet.hidden;menu.setAttribute('aria-expanded',String(!sheet.hidden))};
+sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeSheet));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+const navs=[...document.querySelectorAll('[data-nav]')],ids=['overview','workflow','quality','history','insights','roadmap'];let ticking=false;
+function updateNav(){let active='overview';for(const id of ids){if(document.getElementById(id).getBoundingClientRect().top<160)active=id}if(innerHeight+scrollY>=document.documentElement.scrollHeight-5)active='roadmap';navs.forEach(a=>a.classList.toggle('active',a.dataset.nav===active));ticking=false}
+addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateNav);ticking=true}},{passive:true});updateNav();
+
+/* Reveal on scroll */
+const reveals=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});reveals.forEach(el=>io.observe(el))}else reveals.forEach(el=>el.classList.add('in'));
+addEventListener('beforeprint',()=>reveals.forEach(el=>el.classList.add('in')));
+</script>
+</body>
+</html>
